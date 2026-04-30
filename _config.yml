@@ -7,9 +7,9 @@ version: 2
 
 # Personal info
 name: Raghav Sinha
-title: Data Analyst and Software Developer
+title: Data Scientist | Quantitative Analyst
 email: raghav.sinha@mail.utoronto.ca
-website: www.github.com/RaghavAtRuntime/Portfolio
+website: www.linkedin.com/in/raghav-sinha
 
 # Dark Mode (true/false/never)
 darkmode: false
@@ -22,7 +22,7 @@ github_username: RaghavAtRuntime
 # facebook_username: jekyll
 # flickr_username: jekyll
 instagram_username: guitaraghav
-linkedin_username: astroraghav04
+linkedin_username: raghav-sinha
 # xing_username: jekyll
 # pinterest_username: jekyll
 # youtube_username: globalmtb
@@ -48,110 +48,124 @@ additional_links:
 # about_title: About Me
 about_profile_image: images/profile.jpg
 about_content: | # this will include new lines to allow paragraphs
-  Hi, my name is Raghav and I'm a Statistics, Economics and Computer Science student at the University of Toronto. Besides data analysis, I also have experience making software and web apps. I have worked on a number of data science and software projects and for several organizations, gaining teamwork and leadership skills. I'm extremely interested in the field of financial/quantitative analysis!
+  Hi, I'm Raghav — a Data Scientist at <mark>TD Bank</mark> (AI2 Corporate Finance) and an Honours BSc student in Statistics & Economics (Computer Science Minor) at the University of Toronto. I hold a <mark>CFA Level 1</mark> designation (August 2025) and have broad experience in quantitative finance, ETL engineering, predictive modelling, and capital markets analytics.
 
-  I am most skilled in: <mark>Python</mark>, <mark>R</mark> and <mark>Java</mark>
+  My work spans financial services (TD Bank, Strathcona Resources), software engineering (CGI), and quantitative startup environments — building scalable data pipelines, risk models, and executive-facing dashboards that drive real business decisions.
+
+  I am most skilled in: <mark>Python</mark>, <mark>SQL</mark>, <mark>R</mark>, <mark>Tableau</mark>, and <mark>Bloomberg Terminal</mark>
 
 content:
   - title: Relevant Courses and Certifications
     layout: text
     content: |
-      - University of Toronto: Data Structures and Algorithms, Introduction to Data Science, Statistics and Probability I & II
-      - Online Courses: Data Driven Astronomy (University of Sidney), Advanced Portfolio Construction and Analysis with Python (EDHEC), Data Analytics Professional Certificate (IBM)
-  - title: Projects # Title for the section
-    layout: list # Type of content section (list/text)
+      **University of Toronto Coursework:**
+      Statistical Methods of Machine Learning (Graduate), Financial Economics (A), Econometrics, Statistics and Data Analysis (A+), Data Structures and Algorithms, Introduction to Data Science
+
+      **Certifications & Online Courses:**
+      - CFA Level 1 – Passed (August 2025)
+      - Advanced Portfolio Construction and Analysis with Python – EDHEC Business School (2023)
+      - Data Analytics Professional Certificate – IBM
+
+  - title: Projects
+    layout: list
     content:
+      - layout: top-middle
+        title: 2026 Hormuz Oil Shock Modelling
+        quote: >
+          Econometric stress-testing of oil market disruption scenarios, modelling the macroeconomic and financial risk impacts of a potential Strait of Hormuz closure.
+        description: |
+          Built an econometric model in <mark>Python</mark> to stress-test portfolio and macroeconomic impacts of a Hormuz oil supply shock. Applied time-series econometrics to analyze volatility, commodity price transmission effects, and regime shifts across global energy markets.
+
+      - layout: top-middle
+        title: KPMG Ace the Case – Regional Competition
+        quote: >
+          Regional case competition in Financial Analysis, Business Intelligence, and Consulting (2024).
+        description: |
+          Competed in KPMG's regional case competition, applying financial modelling and business intelligence frameworks to deliver structured, data-driven consulting recommendations under time pressure.
+
       - layout: top-middle
         title: ReelGenius
         link: github.com/RaghavAtRuntime/ReelGenius
-        # link_text: Project Website
         additional_links:
-          - title: sproogen/modern-resume-theme
+          - title: RaghavAtRuntime/ReelGenius
             icon: fab fa-github
-            url: github.com/sproogen/modern-resume-theme
+            url: github.com/RaghavAtRuntime/ReelGenius
         quote: >
-          This movie recommendation system is based on graph structures, probably the best you can get out of a college student!
-        description: | # this will include new lines to allow paragraphs
-          I started this project as a part of a course requirement in <mark>Python</mark>. Since then, my team and I have worked on it to make it a functional app.
-  - title: Ongoing Projects
+          A graph-based movie recommendation system.
+        description: |
+          Built a movie recommendation system leveraging graph structures in <mark>Python</mark>. Developed initially as a course project, then extended into a functional application through team collaboration.
+
+  - title: Experience
     layout: list
     content:
       - layout: left
-        title: experiments with awesome-quant
+        title: TD Bank Group
+        sub_title: Data Scientist – AI2 Corporate Finance
+        caption: May 2025 – Present
+        quote: >
+          Also offered the Data Scientist role at AI2 Canadian Personal Banking & Wealth, starting July 2026.
         description: |
-          This casual project is using wilson freitas' awesome-quant repository to do cool (albeit simple) things like naive portfolio construction and analysis. I started this to try to learn the finance side of ML.
-  - title: Experience # Title for the section
-    layout: list # Type of content section (list/text)
-    content:
+          - Engineered ETL pipelines and forecasting models for deposit and balance sheet data (~10M+ rows), enabling liquidity planning, risk valuation, and performance management reporting for senior leaders.
+          - Partnered with TD Securities, Treasury and Balance Sheet Management on liquidity and capital planning initiatives, supporting balance sheet strategies tied to market conditions.
+          - Developed predictive models and scenario analyses to identify high-risk exposures in reconciliation and attestations, improving control accuracy and reducing operational risk.
+          - Designed and maintained <mark>Tableau</mark> dashboards and performance metrics used in cross-capital markets committees to inform funding and hedging decisions.
+          - Acted as a thought partner on the analytics roadmap, aligning data-driven insights with enterprise objectives and senior leadership priorities.
+
+      - layout: left
+        title: Strathcona Resources
+        sub_title: Commodity Risk and Analysis Intern
+        caption: June 2024 – September 2024
+        quote: >
+          Calgary-based energy company; focused on commodity risk, counterparty exposure, and hedging strategy.
+        description: |
+          - Conducted in-depth analysis of market pricing curves, macroeconomic trends, and counterparty financials to support custom pricing and hedging strategies using <mark>Bloomberg Terminal</mark>.
+          - Modelled counterparty risk exposures on $100M+ contracts, relevant for credit and asset-backed financing decisions.
+          - Designed ETL processes using <mark>Python</mark> and <mark>Databricks</mark> to automate data extraction and transformation from multiple sources, reducing processing time by 50% and improving financial forecasting accuracy.
+          - Conducted economic and statistical analyses comparing rail vs. pipeline netbacks during the CN rail strike, optimizing transportation strategies for over $100M in crude oil contracts.
+          - Designed <mark>Tableau</mark> dashboards enabling real-time hedging strategy visualization and market monitoring.
+
       - layout: left
         title: CGI Inc.
-        sub_title: Software Engineer Intern
-        caption: June 2023 - August 2023
+        sub_title: Software Engineering & Automation Intern
+        caption: June 2023 – September 2023
         quote: >
+          Montreal-based global IT and business consulting services firm.
         description: |
-          - Programmed scripts in Python to automate SLA and Maintenance Mode data transformations, enhancing business efficiency.
-          - Gained working knowledge with Aries Cloud Agent and ACA-Py to deploy Hyper Ledger, Digital Wallet and Indy CLI on Azure platforms using Python.
-          - Enhanced essential team skills and interpersonal abilities through active participation in cross-functional projects
-      - layout: left
-        title: Munk School of Global Affairs and Public Policy, UofT
-        sub_title: IT and classroom support work-study
-        caption: September 2022 - April 2023
-        quote: >
-
-        description: |
-          - Resolved software, hardware and network issues on Windows and Mac work systems at Munk School
-          - Provided technical and classroom support in-person and remotely to a several departments in Munk School, spanning three locations.
-          - Effectively managed servers and computer systems by applying insights gained from IB Diploma subjects, ensuring seamless operation, maintenance, and support.
-      - layout: left
-        title: Automated Stock Management Project
-        sub_title: Python Developer
-        caption: June 2022
-        quote: >
-          The aim of the project was to develop a system to try and outperform the stock market in the long term using machine learning. It was partially successful.
-        description: |
-          - Implemented machine learning models, analysed market trends, and automated actions using Python, quant-stats, and regression analysis.
-          - Used financial ratio analysis to find an optimal metric for the specific use case and Leveraged expertise gained from IB Diploma research project to optimize asset allocation ratios using mean variance optimization.
-          - Back tested potential investment strategies using QuantConnect and historical stock data to finalize on a strategy
-      - layout: left
-        title: MASH Virtual
-        link: mashvirtual.com
-        sub_title: Unity Development intern
-        caption: August 2020 - February 2021
-        quote: >
-          a UK based Game Development company, prominent for its app, Zamit, helps educators and students learn, and play, better.
-        description: | # this will include new lines to allow paragraphs
-          - My first game on Zamit resulted in a 10% increase in the userbase with more than 400 likes, because of the innovative yet simple gameplay. My second game was ranked the most innovative and fun game on the app.
-
-          - I was put in charge of a second intern and worked alongside to complete several projects over a span of three months
+          - Programmed scripts for cross-functional teams to automate data transformations, increasing business efficiency by 20%.
+          - Deployed blockchain-based digital credential technology on Azure platforms using <mark>Python</mark> and Aries Cloud Agent.
+          - Contributed to cross-functional projects and drafted presentations on cutting-edge technologies including decentralized identity systems.
 
       - layout: left
-        title: Goldman Sachs Virtual Work Experience Program
-        sub_title: Cybersecurity Intern
-        caption: May 2021
-        quote: >
-          The Goldman Sachs Group, Inc., is an American multinational investment bank and financial services company. It offers services in investment management, securities, asset management and more.
+        title: Automated Fund Management Startup
+        sub_title: Quantitative Developer
+        caption: January 2023 – March 2023
         description: |
-          - Utilized Hashcat and Wireshark to crack numerous passwords, identifying vulnerabilities in security protocols. Cracked 50 passwords in a span of 30 minutes.
-          - Completed a comprehensive analysis of an actual Goldman Sachs data breach case within a four-hour timeframe.
-          - Authored a detailed report outlining security flaws in protocols and provided recommendations for enhancing their effectiveness.
-  - title: Education # Title for the section
-    layout: list # Type of content section (list/text)
+          - Developed and backtested fixed-income and deposit-linked investment strategies, incorporating interest rate sensitivity, liquidity metrics, and competitive pricing benchmarks.
+          - Performed advanced statistical analysis using machine learning models to identify market trends, applying econometric techniques to assess volatility, correlation structures, and regime shifts.
+          - Built financial risk models in Excel integrating Value-at-Risk (VaR), Expected Shortfall, and factor-based risk attribution, with dynamic <mark>Tableau</mark> visualization to enhance decision-making.
+          - Researched asset allocation models to balance growth and downside protection for wealth-style portfolio construction.
+
+  - title: Education
+    layout: list
     content:
       - layout: left
         title: University of Toronto
-        caption: 2022 - Present
-        sub_title: HBSc Statistics, Computer Science and Economics
+        caption: 2022 – April 2026
+        sub_title: Honours Bachelor of Science – Statistics and Economics Majors, Computer Science Minor
         quote: >
-          The University of Toronto is a globally top-ranked public research university in Toronto, acclaimed for its research and its academically challenging environment.
-        description: | # this will include new lines to allow paragraphs
-          - During my tenure at UofT, I acquired a plethora of invaluable skills that have significantly enhanced my performance during internships, notably in areas such as teamwork, meeting tight deadlines, and self-motivation. Additionally, as I advance through my coursework, I continuously develop my understanding of work quality, effective leadership, and the importance of maintaining a healthy work-life balance.
-          - Serving as the VP of Academic Development at SDSS (Students in Data Science and Statistics), I refined my leadership and team management abilities through the organization and facilitation of technical workshops. This position frequently required me to leverage my adeptness in public speaking and delivering presentations.
-          - My active involvement in hackathons and datathons has been instrumental in acquiring essential technical competencies in finance and machine learning, further bolstering my skill set.
+          A globally top-ranked public research university, acclaimed for its research excellence and academically rigorous environment.
+        description: |
+          - **Scholarships:** International Scholar Award ($100,000), International Student Grant ($10,000)
+          - **CFA Level 1** – Passed (August 2025)
+          - **Executive Vice President** at SDSS (Students in Data Science and Statistics), organizing technical workshops and leading the student data science community (2023–2026).
+          - Active participant in hackathons, datathons, and case competitions, including the KPMG Ace the Case Regional Competition (2024).
+
   - title: A Little More About Me
     layout: text
-    content: | # this will include new lines to allow paragraphs
-      Alongside my interests in data science and software engineering some of my other interests and hobbies are:
+    content: |
+      Alongside my interests in data science and quantitative finance, some of my other interests and hobbies are:
       - Rock Climbing
+      - Playing Guitar
       - Gaming
       - Squash
       - Playing with Atlas, my golden retriever!
