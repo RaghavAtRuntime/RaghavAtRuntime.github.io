@@ -71,10 +71,39 @@ content:
     content:
       - layout: top-middle
         title: 2026 Hormuz Oil Shock Modelling
+        link: github.com/RaghavAtRuntime/oil-shock-2026
+        additional_links:
+          - title: RaghavAtRuntime/oil-shock-2026
+            icon: fab fa-github
+            url: github.com/RaghavAtRuntime/oil-shock-2026
         quote: >
           Econometric stress-testing of oil market disruption scenarios, modelling the macroeconomic and financial risk impacts of a potential Strait of Hormuz closure.
         description: |
-          Built an econometric model in <mark>Python</mark> to stress-test portfolio and macroeconomic impacts of a Hormuz oil supply shock. Applied time-series econometrics to analyze volatility, commodity price transmission effects, and regime shifts across global energy markets.
+          Built an econometric model in <mark>Python</mark> / <mark>Jupyter</mark> to stress-test portfolio and macroeconomic impacts of a Hormuz oil supply shock. Applied time-series econometrics to analyze volatility, commodity price transmission effects, and regime shifts across global energy markets. Includes a full write-up PDF alongside the notebook.
+
+      - layout: top-middle
+        title: Local LLM Tutor
+        link: github.com/RaghavAtRuntime/local-llm-tutor
+        additional_links:
+          - title: RaghavAtRuntime/local-llm-tutor
+            icon: fab fa-github
+            url: github.com/RaghavAtRuntime/local-llm-tutor
+        quote: >
+          A fully local AI tutor with voice interaction, adaptive feedback, and session tracking — no cloud APIs required.
+        description: |
+          Built a modular <mark>Python</mark> AI tutoring application using local inference. Features speech-to-text via Whisper, text-to-speech via pyttsx3, multi-layer answer evaluation (exact match + semantic similarity via sentence-transformers + key-concept detection), optional <mark>Ollama</mark> LLM feedback, and SQLite-backed session persistence. Packaged with a pytest test suite that requires no hardware or external services.
+
+      - layout: top-middle
+        title: Job Trends Canada
+        link: github.com/RaghavAtRuntime/job-trends-canada
+        additional_links:
+          - title: RaghavAtRuntime/job-trends-canada
+            icon: fab fa-github
+            url: github.com/RaghavAtRuntime/job-trends-canada
+        quote: >
+          A data pipeline analyzing whether a "middle management flattening" trend exists in the Canadian job market.
+        description: |
+          Built a modular <mark>Python</mark> ETL pipeline ingesting Canada Job Bank monthly posting archives. Classifies roles into a 4-tier hierarchy using NOC 2021 codes first, then NLP/regex heuristics, and computes a Management Concentration Ratio (MCR) time-series by industry and province. Includes span-of-control and hybridisation feature engineering, PII scrubbing, Matplotlib/Seaborn trend visualizations, and a full pytest suite.
 
       - layout: top-middle
         title: KPMG Ace the Case – Regional Competition
@@ -82,6 +111,30 @@ content:
           Regional case competition in Financial Analysis, Business Intelligence, and Consulting (2024).
         description: |
           Competed in KPMG's regional case competition, applying financial modelling and business intelligence frameworks to deliver structured, data-driven consulting recommendations under time pressure.
+
+      - layout: top-middle
+        title: Wordle Clone
+        link: github.com/RaghavAtRuntime/wordle-clone
+        additional_links:
+          - title: RaghavAtRuntime/wordle-clone
+            icon: fab fa-github
+            url: github.com/RaghavAtRuntime/wordle-clone
+        quote: >
+          A full-featured Java implementation of the NYT Wordle game, built with clean architecture principles.
+        description: |
+          Led a five-person team to implement a Wordle-inspired game in <mark>Java</mark> for CSC207. Features multiple difficulty levels, user profiles, a discussion board, and a Swing GUI. Organized using clean architecture layers (entities, use cases, interface adapters) for scalability and testability. Achieved 4 ⭐ stars on GitHub.
+
+      - layout: top-middle
+        title: LinkedIn Queens Puzzle Solver
+        link: github.com/RaghavAtRuntime/queens-solver
+        additional_links:
+          - title: RaghavAtRuntime/queens-solver
+            icon: fab fa-github
+            url: github.com/RaghavAtRuntime/queens-solver
+        quote: >
+          A Python tool that solves LinkedIn's Queens puzzle from a screenshot of the board.
+        description: |
+          Built a <mark>Python</mark> pipeline that ingests a board screenshot, extracts the grid via image processing (OpenCV), and applies a constraint-based solver to find the solution. Includes a GUI for interactive input and display.
 
       - layout: top-middle
         title: ReelGenius
