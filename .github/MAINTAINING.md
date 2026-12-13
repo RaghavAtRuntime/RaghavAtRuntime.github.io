@@ -23,13 +23,15 @@ Everything you'd normally change is in **one file: `js/content.js`**. Edit it on
 
 When a role ends, change `"... – present"` to the end month.
 
-**New credential.** Add an item to `experience.education.items` (icons: `education`, `credential`, `role`).
+**Credentials.** `experience.credentials` is a list of short chips shown under the experience tabs (degree, CFA, awards, leadership).
 
-**New project.** Add an item to `work.items` (shown as an expandable card) or a one-liner to `work.archive` (a link list). A card's `slug` lets you link to it from a role with `"#work:<slug>"`.
+**Headline numbers.** `home.stats` holds the four numbers under the intro; each `value` counts up when it scrolls into view. `home.rotating` is the list of phrases that cycle after "I build…".
 
-**Skills, hobbies, contact.** `skills.categories`, `creativeWork.items`, `contact.links`. Bump `footer.updated` when you like.
+**New project.** Add an item to `work.items` (an expandable card) or a one-liner to `work.archive` (a link card). A card's `slug` lets you link to it from a role with `"#work:<slug>"`.
 
-**Resume.** Replace the PDFs in `assets/resume/` with new exports from Word, keeping the same file names.
+**Skills, hobbies, contact.** `skills.categories`, `offTheClock.items` (icons: `guitar`, `paw`, `climb`, `squash`, `gaming`), `contact`. Bump `footer.updated` when you like.
+
+**Resume.** Replace the PDFs in `assets/resume/` with new exports, keeping the same file names.
 
 Keep the commas, quotes and brackets intact. If the page goes blank after an edit, a missing comma or quote is almost always the cause; your browser's developer console will point to the line.
 
@@ -42,14 +44,13 @@ Keep the commas, quotes and brackets intact. If the page goes blank after an edi
 ```
 index.html          Page skeleton: empty sections that js/site.js fills in
 js/content.js       All the text and links  ← the only file you normally edit
-js/site.js          Renders content.js; theme toggle, nav, reveals
+js/site.js          Renders content.js; tabs, theme toggle, nav and motion
 js/experiment.js    The calibration test (its questions live in content.js)
 js/icons.js         Small inline icons
 js/theme-init.js    Applies the saved light/dark choice before first paint
-css/theme.css       Light palette and fonts
-css/theme-dark.css  Dark palette
+css/theme.css       Light and dark palettes, fonts
 css/site.css        Layout and components
-assets/             Headshot, hobby illustrations, resume PDFs
+assets/             Headshot and resume PDFs
 ```
 
 Preview locally with `python3 -m http.server` in the repo folder, then open http://localhost:8000.

@@ -8,11 +8,13 @@ The portfolio of Raghav Sinha, a Toronto-based data scientist working where mach
 
 One page, in this order:
 
-- **Intro:** who Raghav is, with a link to his resume.
-- **Experience:** a timeline of roles at TD Bank Group, Strathcona Resources, CGI and a fund-management startup, plus education and credentials.
+- **Intro:** who Raghav is, headline numbers and a link to his resume.
+- **Experience:** one tab per role at TD Bank Group, Strathcona Resources, CGI and a fund-management startup, plus education and credentials.
 - **Selected work:** journal-entry triage at TD, a rail-versus-pipeline netback analysis from the 2024 Canadian rail shutdown, and a Strait of Hormuz oil-shock stress test, with more projects on GitHub.
 - **Try it yourself:** a 60-second calibration test. Give five ranges you're 90% sure about and see how often the truth lands inside. Most people's land inside less than half the time; CFOs' 80% ranges for the S&P 500 caught the actual return just 36% of the time (Ben-David, Graham & Harvey, 2013).
 - **Skills**, **Off the clock** (guitar, Atlas the golden retriever, climbing, squash, gaming) and **Contact**.
+
+Light and dark themes, smooth motion that respects reduced-motion settings, and a layout that works on any screen.
 
 ## Get in touch
 

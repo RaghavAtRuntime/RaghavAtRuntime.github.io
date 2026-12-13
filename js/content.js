@@ -8,16 +8,30 @@
 */
 window.siteContent = {
   home: {
-    title: "Hi! I'm Raghav.",
-    lede: "I build machine-learning and analytics systems for finance: models that tell a reviewer where to look, forecasts leaders plan around, and the pipelines that keep both honest.",
+    greeting: "Hi, I'm Raghav.",
+    // The phrase after "I build" cycles through these.
+    lede: "I build machine-learning and analytics systems for finance:",
+    rotating: [
+      "models that tell a reviewer where to look.",
+      "forecasts leaders plan their balance sheets around.",
+      "risk models for $100M+ commodity contracts.",
+      "pipelines that keep all of it honest.",
+    ],
     facts: [
-      ["Location", "Toronto, Canada"],
       ["Role", "AI2 Corporate Finance & Data Science Associate, TD Bank Group"],
       ["Education", "University of Toronto - HBSc Statistics & Economics, CS minor, 2026"],
       ["Credential", "CFA Level I passed (August 2025)"],
+      ["Location", "Toronto, Canada"],
+    ],
+    // Headline numbers under the intro. `value` counts up; prefix/suffix stay put.
+    stats: [
+      { value: 3000, suffix: "+", label: "hours of manual analysis automated" },
+      { prefix: "$", value: 100, suffix: "M+", label: "in contracts risk-modelled" },
+      { value: 10, suffix: "M+", label: "rows in forecasting pipelines" },
+      { value: 2, label: "\"TD Great Work!\" awards in five months" },
     ],
     cta: { label: "Get in touch", href: "#contact" },
-    resume: { label: "My resume", href: "assets/resume/Raghav_Sinha_Resume_AI.pdf" },
+    resume: { label: "Resume", href: "assets/resume/Raghav_Sinha_Resume_AI.pdf" },
     photo: { src: "assets/images/headshot.jpg", alt: "Raghav Sinha" },
   },
 
@@ -91,35 +105,20 @@ window.siteContent = {
         tags: ["Backtesting", "VaR & Expected Shortfall", "Portfolio construction"],
       },
     ],
-    education: {
-      heading: "Education & credentials",
-      items: [
-        {
-          icon: "education",
-          label: "University of Toronto",
-          value: "Honours BSc, Statistics & Economics",
-          detail: "Computer Science minor · 2026",
-          tags: ["International Scholar Award ($100,000)", "International Student Grant ($10,000)"],
-        },
-        {
-          icon: "credential",
-          label: "CFA Institute",
-          value: "CFA Level I · Passed",
-          detail: "August 2025",
-        },
-        {
-          icon: "role",
-          label: "Leadership",
-          value: "Executive VP, SDSS · Toastmasters @ TD",
-          detail: "SDSS 2023–26 · Speaker & mentor 2026 · KPMG Ace the Case 2024",
-        },
-      ],
-    },
+    // Short chips under the experience tabs.
+    credentials: [
+      "HBSc Statistics & Economics, UofT 2026",
+      "CFA Level I",
+      "International Scholar Award ($100,000)",
+      "Executive VP, SDSS 2023–26",
+      "Toastmasters @ TD speaker & mentor",
+      "KPMG Ace the Case 2024",
+    ],
   },
 
   work: {
     title: "Selected work",
-    intro: "A few problems where a model, a market and a decision meet.",
+    intro: "A few problems where a model, a market and a decision meet. Click one to open it.",
     items: [
       {
         slug: "mje-triage",
@@ -191,7 +190,8 @@ window.siteContent = {
   },
 
   experiment: {
-    eyebrow: "Try it yourself · 60-second experiment",
+    eyebrow: "Try it yourself · 60 seconds",
+    open: "Take the test",
     title: "How sure are you, really?",
     intro:
       "For each question, give a low and a high guess so that you're 90% sure the answer falls in between. Wide is allowed. No searching.",
@@ -249,88 +249,28 @@ window.siteContent = {
   },
 
 
-  creativeWork: {
+  offTheClock: {
     title: "Off the clock",
-    intro: "What I'm doing when nothing needs a model. (Mostly. Some of it still involves optimizing.)",
+    intro: "What I'm doing when nothing needs a model.",
+    // icon: guitar, paw, climb, squash or gaming (see js/icons.js).
     items: [
-      {
-        slug: "guitar",
-        title: "Guitar",
-        meta: "Instagram · @guitaraghav",
-        summary: "Covers, noodling and the occasional original. The account is where the takes that survive end up.",
-        media: { type: "image", src: "assets/images/off-the-clock/guitar.svg", alt: "", aspectRatio: "4 / 3" },
-        link: { href: "https://www.instagram.com/guitaraghav/", label: "Listen on Instagram", external: true },
-      },
-      {
-        slug: "atlas",
-        title: "Atlas",
-        meta: "Golden retriever · chief morale officer",
-        summary: "Holds the house record for unscheduled walks. Has never once been miscalibrated about whether it's dinner time.",
-        media: { type: "image", src: "assets/images/off-the-clock/atlas.svg", alt: "", aspectRatio: "1 / 1" },
-      },
-      {
-        slug: "climbing",
-        title: "Rock climbing",
-        meta: "Bouldering · problem solving with chalk",
-        summary: "A route is an optimization problem with a very honest loss function: you either stay on the wall or you don't.",
-        media: { type: "image", src: "assets/images/off-the-clock/climbing.svg", alt: "", aspectRatio: "4 / 5" },
-      },
-      {
-        slug: "squash",
-        title: "Squash",
-        meta: "Fast, tactical, humbling",
-        summary: "Forty-five minutes of geometry and cardio. The best antidote I've found to a day of staring at a screen.",
-        media: { type: "image", src: "assets/images/off-the-clock/squash.svg", alt: "", aspectRatio: "4 / 3" },
-      },
-      {
-        slug: "gaming",
-        title: "Gaming",
-        meta: "Strategy, mostly",
-        summary: "Where I first learned that the best move depends on what the other player thinks you'll do.",
-        media: { type: "image", src: "assets/images/off-the-clock/gaming.svg", alt: "", aspectRatio: "16 / 9" },
-      },
+      { icon: "guitar", title: "Guitar", caption: "Covers and noodling as @guitaraghav", link: "https://www.instagram.com/guitaraghav/" },
+      { icon: "paw", title: "Atlas", caption: "Golden retriever, chief morale officer" },
+      { icon: "climb", title: "Climbing", caption: "Bouldering: optimization with chalk" },
+      { icon: "squash", title: "Squash", caption: "Forty-five minutes of geometry and cardio" },
+      { icon: "gaming", title: "Gaming", caption: "Strategy, mostly" },
     ],
   },
 
-
   contact: {
-    title: "Contact",
-    lede: "If you're working on machine learning in finance, a forecast that won't behave, or a threshold your team can't agree on, I'd like to hear from you. Happy to talk climbing routes and guitar tone too.",
+    title: "Let's talk.",
+    lede: "Working on machine learning in finance, a forecast that won't behave, or a threshold your team can't agree on? I'd like to hear about it.",
+    email: "astroraghav04@gmail.com",
     links: [
-      {
-        type: "email",
-        label: "astroraghav04@gmail.com",
-        sublabel: "Email",
-        href: "mailto:astroraghav04@gmail.com",
-      },
-      {
-        type: "linkedin",
-        label: "linkedin.com/in/raghav-sinha",
-        sublabel: "LinkedIn",
-        href: "https://www.linkedin.com/in/raghav-sinha",
-        external: true,
-      },
-      {
-        type: "github",
-        label: "github.com/RaghavAtRuntime",
-        sublabel: "GitHub",
-        href: "https://github.com/RaghavAtRuntime",
-        external: true,
-      },
-      {
-        type: "document",
-        label: "Resume · AI & data science",
-        sublabel: "PDF",
-        href: "assets/resume/Raghav_Sinha_Resume_AI.pdf",
-        external: true,
-      },
-      {
-        type: "document",
-        label: "Resume · strategy & finance",
-        sublabel: "PDF",
-        href: "assets/resume/Raghav_Sinha_Resume_Strategy_Finance.pdf",
-        external: true,
-      },
+      { type: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/raghav-sinha" },
+      { type: "github", label: "GitHub", href: "https://github.com/RaghavAtRuntime" },
+      { type: "document", label: "Resume · AI & data science", href: "assets/resume/Raghav_Sinha_Resume_AI.pdf" },
+      { type: "document", label: "Resume · strategy & finance", href: "assets/resume/Raghav_Sinha_Resume_Strategy_Finance.pdf" },
     ],
   },
 

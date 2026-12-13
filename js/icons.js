@@ -1,7 +1,6 @@
 /*
-  Inline SVG icon markup used by js/site.js. Each icon is a list of child elements;
-  colour, stroke and sizing come from the CSS for the container (.fact-icon,
-  .contact-list .icon, .skill-card svg), so the markup here stays minimal.
+  Inline SVG icons used by js/site.js. Each icon is a list of child elements;
+  stroke, colour and size come from CSS, so the markup stays minimal.
 */
 window.siteIcons = {
   fact: {
@@ -25,72 +24,56 @@ window.siteIcons = {
   },
 
   contact: {
-    email: [
-      '<path d="M3 6h18v12H3z" stroke-linejoin="round" />',
-      '<path d="M3 6l9 7 9-7" stroke-linejoin="round" />',
-    ],
+    email: ['<path d="M3 6h18v12H3z"/>', '<path d="M3 6l9 7 9-7"/>'],
     linkedin: [
-      '<path d="M9 15l6-6M15 15V9H9" stroke-linecap="round" stroke-linejoin="round" />',
-      '<rect x="3" y="3" width="18" height="18" rx="2" />',
+      '<rect x="3" y="3" width="18" height="18" rx="3"/>',
+      '<path d="M8 10.5V16M8 7.6v.1M12 16v-5.5M12 13c0-1.6 1-2.6 2.3-2.6S16.5 11.2 16.5 13v3"/>',
     ],
     github: [
-      '<path d="M8.5 8 4.5 12l4 4M15.5 8l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />',
-      '<path d="M13.2 5.5 10.8 18.5" stroke-linecap="round" />',
+      '<path d="M8.5 8 4.5 12l4 4M15.5 8l4 4-4 4"/>',
+      '<path d="M13.2 5.5 10.8 18.5"/>',
     ],
     document: [
-      '<path d="M6.5 3.5h7l4 4v13h-11z" stroke-linejoin="round" />',
-      '<path d="M13.5 3.5v4h4M9 12.5h6M9 16h6" stroke-linecap="round" stroke-linejoin="round" />',
+      '<path d="M6.5 3.5h7l4 4v13h-11z"/>',
+      '<path d="M13.5 3.5v4h4M9 12.5h6M9 16h6"/>',
     ],
+    copy: [
+      '<rect x="8.5" y="8.5" width="11" height="11" rx="2"/>',
+      '<path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/>',
+    ],
+    check: ['<path d="m5 12.5 4.5 4.5L19 7.5"/>'],
+    arrow: ['<path d="M7 17 17 7M9 7h8v8"/>'],
   },
 
-  skill: {
-    // Decision tree: a root splitting into leaves.
-    model: [
-      '<circle cx="12" cy="5" r="1.8"></circle>',
-      '<circle cx="6" cy="12.5" r="1.8"></circle>',
-      '<circle cx="18" cy="12.5" r="1.8"></circle>',
-      '<circle cx="3.8" cy="19.5" r="1.4"></circle>',
-      '<circle cx="8.2" cy="19.5" r="1.4"></circle>',
-      '<path d="M10.8 6.4 7.2 11M13.2 6.4l3.6 4.6M5.3 14.2l-1 3.9M6.7 14.2l1 3.9"></path>',
+  hobby: {
+    guitar: [
+      '<path d="M14.5 9.5 20 4"/>',
+      '<path d="m18.5 3 2.5 2.5"/>',
+      '<path d="M10.8 9.3a3.2 3.2 0 0 0-4.5.6l-.4.5a3 3 0 0 1-1.6 1A2.6 2.6 0 0 0 2.4 15c.4 2.4 3.3 5.3 5.7 5.6a2.6 2.6 0 0 0 3.6-1.9 3 3 0 0 1 1-1.6l.5-.4a3.2 3.2 0 0 0 .6-4.5Z"/>',
+      '<circle cx="9" cy="15" r="1.4"/>',
     ],
-    // A cluster of points with one outlier circled.
-    anomaly: [
-      '<circle cx="6" cy="15" r="1.1"></circle>',
-      '<circle cx="9" cy="17" r="1.1"></circle>',
-      '<circle cx="8" cy="13" r="1.1"></circle>',
-      '<circle cx="11" cy="14.5" r="1.1"></circle>',
-      '<circle cx="5.5" cy="18.5" r="1.1"></circle>',
-      '<circle cx="17.5" cy="6.5" r="1.1"></circle>',
-      '<circle cx="17.5" cy="6.5" r="3.6"></circle>',
+    paw: [
+      '<path d="M12 20c-3 0-5.5-1.5-5.5-3.8 0-2.6 2.6-4.7 5.5-4.7s5.5 2.1 5.5 4.7C17.5 18.5 15 20 12 20Z"/>',
+      '<ellipse cx="5.2" cy="10.2" rx="1.7" ry="2.2"/>',
+      '<ellipse cx="9.2" cy="6.2" rx="1.7" ry="2.3"/>',
+      '<ellipse cx="14.8" cy="6.2" rx="1.7" ry="2.3"/>',
+      '<ellipse cx="18.8" cy="10.2" rx="1.7" ry="2.2"/>',
     ],
-    // Train window, then a later test window.
-    validate: [
-      '<path d="M3.5 19.5h17"></path>',
-      '<rect x="4" y="8" width="9" height="8" rx="1"></rect>',
-      '<rect x="15" y="8" width="5" height="8" rx="1"></rect>',
-      '<path d="M16 4.5l1.5 1.5 3-3"></path>',
+    climb: [
+      '<path d="M3 20 9.5 8l4 6 2.5-3.5L21 20Z"/>',
+      '<path d="m7.8 11.2 1.7 1.3 1.6-1.2"/>',
+      '<circle cx="17.5" cy="5" r="1.6"/>',
     ],
-    // A rising price line with a protective floor.
-    finance: [
-      '<path d="M3.5 19.5h17"></path>',
-      '<path d="M4.5 15.5l4-4 3.5 2.5 6.5-7"></path>',
-      '<path d="M15 7h3.5v3.5"></path>',
-      '<path d="M4.5 17.5h15" stroke-dasharray="2 2"></path>',
+    squash: [
+      '<ellipse cx="9.5" cy="8.5" rx="5" ry="6" transform="rotate(-35 9.5 8.5)"/>',
+      '<path d="m13 13 7 7"/>',
+      '<circle cx="19" cy="5" r="1.6"/>',
     ],
-    // Three stages joined by a flow.
-    pipeline: [
-      '<rect x="3" y="9" width="5" height="6" rx="1"></rect>',
-      '<rect x="9.5" y="9" width="5" height="6" rx="1"></rect>',
-      '<rect x="16" y="9" width="5" height="6" rx="1"></rect>',
-      '<path d="M8 12h1.5M14.5 12H16"></path>',
-      '<path d="M5.5 9V6h13v3"></path>',
-    ],
-    narrative: [
-      '<path d="M6 6.5h12"></path>',
-      '<path d="M6 11h12"></path>',
-      '<path d="M6 15.5h8"></path>',
-      '<path d="M6 18.5h9"></path>',
-      '<path d="M17 15.5l2 2 3-4"></path>',
+    gaming: [
+      '<path d="M7 7.5h10a4 4 0 0 1 3.9 4.8l-.9 4.4a2 2 0 0 1-3.4 1L14.5 15.5h-5L7.4 17.7a2 2 0 0 1-3.4-1l-.9-4.4A4 4 0 0 1 7 7.5Z"/>',
+      '<path d="M7.5 10.5v3M6 12h3"/>',
+      '<circle cx="15.5" cy="11" r=".6"/>',
+      '<circle cx="17" cy="13" r=".6"/>',
     ],
   },
 };
