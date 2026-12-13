@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Raghav Sinha — Data Science &amp; Corporate Finance</title>
+    <meta
+      name="description"
+      content="Raghav Sinha builds machine-learning and analytics systems for finance in Toronto: anomaly triage, forecasting, risk and the decisions they support."
+    />
+    <meta property="og:title" content="Raghav Sinha — Data Science & Corporate Finance" />
+    <meta
+      property="og:description"
+      content="Machine learning, risk and analytics for finance. Case studies, field notes and a 60-second calibration experiment."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="favicon.ico" />
+    <script src="js/theme-init.js?v=dev"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Archivo:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/theme.css?v=dev" />
+    <link rel="stylesheet" href="css/theme-dark.css?v=dev" />
+    <link rel="stylesheet" href="css/site.css?v=dev" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <a class="wordmark" href="#home" title="raghav@runtime">Raghav Sinha</a>
+      <div class="topbar-actions">
+        <nav id="primary-nav" aria-label="Primary">
+          <a href="#home" data-nav data-page="home">Home</a>
+          <a href="#case-studies" data-nav data-page="case-studies">Case Studies</a>
+          <a href="#notes" data-nav data-page="notes">Notes</a>
+          <a href="#off-the-clock" data-nav data-page="off-the-clock">Off the Clock</a>
+          <a href="#about" data-nav data-page="about">About</a>
+          <a href="#contact" data-nav data-page="contact">Contact</a>
+        </nav>
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Switch to dark mode"
+          title="Switch to dark mode"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              class="theme-toggle-sun"
+              d="M12 2.5v2.3M12 19.2v2.3M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.3M19.2 12h2.3M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6"
+            />
+            <circle class="theme-toggle-core" cx="12" cy="12" r="4.1" />
+          </svg>
+        </button>
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-label="Open menu"
+          aria-controls="primary-nav"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="nav-toggle-line" d="M4 7h16" />
+            <path class="nav-toggle-line" d="M4 12h16" />
+            <path class="nav-toggle-line" d="M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ===================== HOME ===================== -->
+      <section data-page="home" id="home">
+        <div class="hero">
+          <div class="hero-text">
+            <h1 id="home-title"></h1>
+            <p class="lede" id="home-lede"></p>
+            <dl class="facts" id="home-facts"></dl>
+            <div class="hero-actions">
+              <a class="cta" id="home-cta" href="#contact"></a>
+              <a class="cta cta-secondary" id="home-resume" href="assets/resume/Raghav_Sinha_Resume_AI.pdf" download></a>
+            </div>
+          </div>
+
+          <!-- Hero figure: a review threshold over two score distributions (js/site.js). -->
+          <div class="hero-figure" id="hero-figure" aria-hidden="true">
+            <svg viewBox="0 26 480 302" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <clipPath id="flag-zone">
+                  <rect id="flag-zone-rect" x="260" y="0" width="220" height="380"></rect>
+                </clipPath>
+              </defs>
+              <rect class="curve-hit" y="26" width="480" height="302"></rect>
+              <path class="dist-area dist-area--clean" clip-path="url(#flag-zone)" d="M40.0,289.6 L44.0,287.5 L48.0,285.0 L52.0,282.1 L56.0,278.9 L60.0,275.1 L64.0,270.9 L68.0,266.2 L72.0,260.9 L76.0,255.1 L80.0,248.6 L84.0,241.7 L88.0,234.2 L92.0,226.1 L96.0,217.6 L100.0,208.6 L104.0,199.2 L108.0,189.5 L112.0,179.6 L116.0,169.6 L120.0,159.6 L124.0,149.7 L128.0,140.1 L132.0,130.8 L136.0,122.1 L140.0,114.0 L144.0,106.7 L148.0,100.3 L152.0,94.9 L156.0,90.6 L160.0,87.5 L164.0,85.6 L168.0,85.0 L172.0,85.6 L176.0,87.5 L180.0,90.6 L184.0,94.9 L188.0,100.3 L192.0,106.7 L196.0,114.0 L200.0,122.1 L204.0,130.8 L208.0,140.1 L212.0,149.7 L216.0,159.6 L220.0,169.6 L224.0,179.6 L228.0,189.5 L232.0,199.2 L236.0,208.6 L240.0,217.6 L244.0,226.1 L248.0,234.2 L252.0,241.7 L256.0,248.6 L260.0,255.1 L264.0,260.9 L268.0,266.2 L272.0,270.9 L276.0,275.1 L280.0,278.9 L284.0,282.1 L288.0,285.0 L292.0,287.5 L296.0,289.6 L300.0,291.4 L304.0,293.0 L308.0,294.3 L312.0,295.4 L316.0,296.3 L320.0,297.0 L324.0,297.6 L328.0,298.1 L332.0,298.5 L336.0,298.8 L340.0,299.1 L344.0,299.3 L348.0,299.5 L352.0,299.6 L356.0,299.7 L360.0,299.8 L364.0,299.8 L368.0,299.9 L372.0,299.9 L376.0,299.9 L380.0,299.9 L384.0,300.0 L388.0,300.0 L392.0,300.0 L396.0,300.0 L400.0,300.0 L404.0,300.0 L408.0,300.0 L412.0,300.0 L416.0,300.0 L420.0,300.0 L424.0,300.0 L428.0,300.0 L432.0,300.0 L436.0,300.0 L440.0,300.0 L440.0,300 L40,300 Z"></path>
+              <path class="dist-area dist-area--reject" clip-path="url(#flag-zone)" d="M40.0,300.0 L44.0,300.0 L48.0,300.0 L52.0,300.0 L56.0,300.0 L60.0,300.0 L64.0,300.0 L68.0,300.0 L72.0,300.0 L76.0,300.0 L80.0,300.0 L84.0,300.0 L88.0,300.0 L92.0,300.0 L96.0,300.0 L100.0,300.0 L104.0,300.0 L108.0,300.0 L112.0,300.0 L116.0,300.0 L120.0,300.0 L124.0,300.0 L128.0,299.9 L132.0,299.9 L136.0,299.9 L140.0,299.9 L144.0,299.8 L148.0,299.7 L152.0,299.7 L156.0,299.6 L160.0,299.4 L164.0,299.2 L168.0,299.0 L172.0,298.7 L176.0,298.4 L180.0,298.0 L184.0,297.5 L188.0,296.9 L192.0,296.1 L196.0,295.3 L200.0,294.2 L204.0,293.0 L208.0,291.6 L212.0,290.0 L216.0,288.1 L220.0,286.0 L224.0,283.6 L228.0,281.0 L232.0,278.1 L236.0,274.9 L240.0,271.4 L244.0,267.7 L248.0,263.8 L252.0,259.7 L256.0,255.4 L260.0,251.1 L264.0,246.6 L268.0,242.2 L272.0,237.8 L276.0,233.6 L280.0,229.5 L284.0,225.8 L288.0,222.3 L292.0,219.3 L296.0,216.8 L300.0,214.7 L304.0,213.2 L308.0,212.3 L312.0,212.0 L316.0,212.3 L320.0,213.2 L324.0,214.7 L328.0,216.8 L332.0,219.3 L336.0,222.3 L340.0,225.8 L344.0,229.5 L348.0,233.6 L352.0,237.8 L356.0,242.2 L360.0,246.6 L364.0,251.1 L368.0,255.4 L372.0,259.7 L376.0,263.8 L380.0,267.7 L384.0,271.4 L388.0,274.9 L392.0,278.1 L396.0,281.0 L400.0,283.6 L404.0,286.0 L408.0,288.1 L412.0,290.0 L416.0,291.6 L420.0,293.0 L424.0,294.2 L428.0,295.3 L432.0,296.1 L436.0,296.9 L440.0,297.5 L440.0,300 L40,300 Z"></path>
+              <line class="axis-line" x1="30" y1="300" x2="450" y2="300"></line>
+              <text class="axis-text" x="40" y="318" text-anchor="middle">0</text>
+              <text class="axis-text" x="440" y="318" text-anchor="middle">1</text>
+              <text class="axis-text" x="240" y="318" text-anchor="middle">model risk score</text>
+              <path class="dist-curve dist-curve--clean" id="curve-clean" d="M40.0,289.6 L44.0,287.5 L48.0,285.0 L52.0,282.1 L56.0,278.9 L60.0,275.1 L64.0,270.9 L68.0,266.2 L72.0,260.9 L76.0,255.1 L80.0,248.6 L84.0,241.7 L88.0,234.2 L92.0,226.1 L96.0,217.6 L100.0,208.6 L104.0,199.2 L108.0,189.5 L112.0,179.6 L116.0,169.6 L120.0,159.6 L124.0,149.7 L128.0,140.1 L132.0,130.8 L136.0,122.1 L140.0,114.0 L144.0,106.7 L148.0,100.3 L152.0,94.9 L156.0,90.6 L160.0,87.5 L164.0,85.6 L168.0,85.0 L172.0,85.6 L176.0,87.5 L180.0,90.6 L184.0,94.9 L188.0,100.3 L192.0,106.7 L196.0,114.0 L200.0,122.1 L204.0,130.8 L208.0,140.1 L212.0,149.7 L216.0,159.6 L220.0,169.6 L224.0,179.6 L228.0,189.5 L232.0,199.2 L236.0,208.6 L240.0,217.6 L244.0,226.1 L248.0,234.2 L252.0,241.7 L256.0,248.6 L260.0,255.1 L264.0,260.9 L268.0,266.2 L272.0,270.9 L276.0,275.1 L280.0,278.9 L284.0,282.1 L288.0,285.0 L292.0,287.5 L296.0,289.6 L300.0,291.4 L304.0,293.0 L308.0,294.3 L312.0,295.4 L316.0,296.3 L320.0,297.0 L324.0,297.6 L328.0,298.1 L332.0,298.5 L336.0,298.8 L340.0,299.1 L344.0,299.3 L348.0,299.5 L352.0,299.6 L356.0,299.7 L360.0,299.8 L364.0,299.8 L368.0,299.9 L372.0,299.9 L376.0,299.9 L380.0,299.9 L384.0,300.0 L388.0,300.0 L392.0,300.0 L396.0,300.0 L400.0,300.0 L404.0,300.0 L408.0,300.0 L412.0,300.0 L416.0,300.0 L420.0,300.0 L424.0,300.0 L428.0,300.0 L432.0,300.0 L436.0,300.0 L440.0,300.0"></path>
+              <path class="dist-curve dist-curve--reject" id="curve-reject" d="M40.0,300.0 L44.0,300.0 L48.0,300.0 L52.0,300.0 L56.0,300.0 L60.0,300.0 L64.0,300.0 L68.0,300.0 L72.0,300.0 L76.0,300.0 L80.0,300.0 L84.0,300.0 L88.0,300.0 L92.0,300.0 L96.0,300.0 L100.0,300.0 L104.0,300.0 L108.0,300.0 L112.0,300.0 L116.0,300.0 L120.0,300.0 L124.0,300.0 L128.0,299.9 L132.0,299.9 L136.0,299.9 L140.0,299.9 L144.0,299.8 L148.0,299.7 L152.0,299.7 L156.0,299.6 L160.0,299.4 L164.0,299.2 L168.0,299.0 L172.0,298.7 L176.0,298.4 L180.0,298.0 L184.0,297.5 L188.0,296.9 L192.0,296.1 L196.0,295.3 L200.0,294.2 L204.0,293.0 L208.0,291.6 L212.0,290.0 L216.0,288.1 L220.0,286.0 L224.0,283.6 L228.0,281.0 L232.0,278.1 L236.0,274.9 L240.0,271.4 L244.0,267.7 L248.0,263.8 L252.0,259.7 L256.0,255.4 L260.0,251.1 L264.0,246.6 L268.0,242.2 L272.0,237.8 L276.0,233.6 L280.0,229.5 L284.0,225.8 L288.0,222.3 L292.0,219.3 L296.0,216.8 L300.0,214.7 L304.0,213.2 L308.0,212.3 L312.0,212.0 L316.0,212.3 L320.0,213.2 L324.0,214.7 L328.0,216.8 L332.0,219.3 L336.0,222.3 L340.0,225.8 L344.0,229.5 L348.0,233.6 L352.0,237.8 L356.0,242.2 L360.0,246.6 L364.0,251.1 L368.0,255.4 L372.0,259.7 L376.0,263.8 L380.0,267.7 L384.0,271.4 L388.0,274.9 L392.0,278.1 L396.0,281.0 L400.0,283.6 L404.0,286.0 L408.0,288.1 L412.0,290.0 L416.0,291.6 L420.0,293.0 L424.0,294.2 L428.0,295.3 L432.0,296.1 L436.0,296.9 L440.0,297.5"></path>
+              <g class="annot annot-1">
+                <line class="annot-line" x1="150" y1="92" x2="104" y2="58"></line>
+                <text class="annot-text" x="40" y="52">routine entries</text>
+              </g>
+              <g class="annot annot-2">
+                <line class="annot-line" x1="330" y1="214" x2="372" y2="168"></line>
+                <text class="annot-text" x="330" y="160">would be rejected</text>
+              </g>
+              <g class="annot annot-3">
+                <text class="annot-text annot-text--strong" id="threshold-label" x="266" y="44">review threshold</text>
+              </g>
+              <g class="threshold" id="threshold">
+                <line class="threshold-line" id="threshold-line" x1="260" y1="56" x2="260" y2="300"></line>
+                <circle class="threshold-knob" id="threshold-knob" cx="260" cy="56" r="6"></circle>
+              </g>
+            </svg>
+            <p class="curve-readout" id="curve-readout">
+              Most entries are fine. The threshold decides which ones a person checks.
+            </p>
+          </div>
+        </div>
+
+        <div class="featured section-block rule-top">
+          <h2 id="featured-heading"></h2>
+          <article class="featured-card" id="featured-card"></article>
+          <div class="featured-controls" id="featured-controls">
+            <button class="featured-nav-button" id="featured-prev" type="button" aria-label="Previous featured work">←</button>
+            <span class="featured-count" id="featured-count"></span>
+            <button class="featured-nav-button" id="featured-next" type="button" aria-label="Next featured work">→</button>
+          </div>
+        </div>
+
+        <div class="skills-preview section-block rule-top">
+          <h2 id="skills-preview-heading"></h2>
+          <div class="skills-preview-grid" id="skills-preview-grid"></div>
+          <a id="skills-preview-link"></a>
+        </div>
+      </section>
+
+      <!-- ===================== CASE STUDIES ===================== -->
+      <section data-page="case-studies" id="case-studies">
+        <h1 id="case-studies-title"></h1>
+        <p class="section-intro" id="case-studies-intro"></p>
+
+        <div id="case-studies-list"></div>
+
+        <div class="research-strip">
+          <h2 id="research-heading"></h2>
+          <ul id="research-strip-list"></ul>
+        </div>
+      </section>
+
+      <!-- ===================== TRY IT YOURSELF ===================== -->
+      <section class="lab" id="try-it" aria-labelledby="lab-title">
+        <div class="lab-card">
+          <span class="lab-eyebrow" id="lab-eyebrow"></span>
+          <h2 class="lab-title" id="lab-title"></h2>
+          <p class="lab-intro" id="lab-intro"></p>
+          <form class="lab-form" id="lab-form" novalidate></form>
+          <div class="lab-result" id="lab-result" tabindex="-1" hidden></div>
+        </div>
+      </section>
+
+      <!-- ===================== NOTES ===================== -->
+      <section data-page="notes" id="notes">
+        <h1 id="blog-title"></h1>
+        <p class="section-intro" id="blog-intro"></p>
+        <div class="blog-carousel">
+          <div class="blog-carousel-viewport" id="blog-carousel-viewport" role="region" aria-label="Field notes" tabindex="0">
+            <div class="blog-carousel-track" id="blog-list"></div>
+          </div>
+          <div class="blog-carousel-nav">
+            <button class="carousel-arrow" id="blog-prev" aria-controls="blog-carousel-viewport" type="button" aria-label="Previous notes">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" /></svg>
+            </button>
+            <button class="carousel-arrow" id="blog-next" aria-controls="blog-carousel-viewport" type="button" aria-label="Next notes">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg>
+            </button>
+          </div>
+        </div>
+        <div class="research-strip blog-strip" aria-live="polite">
+          <h2 id="blog-archive-heading"></h2>
+          <ul id="blog-archive-list"></ul>
+        </div>
+      </section>
+
+      <!-- ===================== OFF THE CLOCK ===================== -->
+      <section data-page="off-the-clock" id="off-the-clock">
+        <h1 id="creative-space-title"></h1>
+        <p class="section-intro" id="creative-space-intro"></p>
+        <div class="feature-list" id="creative-space-list"></div>
+      </section>
+
+      <!-- ===================== ABOUT ===================== -->
+      <section data-page="about" id="about">
+        <h1 id="about-title"></h1>
+        <div class="about-intro">
+          <div class="headshot">
+            <img src="assets/images/headshot.jpg" alt="Raghav Sinha" loading="lazy" decoding="async" />
+          </div>
+          <p class="bio" id="about-bio"></p>
+        </div>
+        <div class="section-block rule-top" id="about-foundation">
+          <h2 id="about-foundation-heading"></h2>
+          <div class="credentials-strip" id="about-credentials"></div>
+        </div>
+        <div class="section-block rule-top" id="about-experience"></div>
+        <div class="section-block rule-top" id="about-skills">
+          <h2 id="about-skills-heading"></h2>
+          <div class="skills-full-grid" id="skills-full-grid"></div>
+        </div>
+        <div class="section-block rule-top" id="about-curiosity">
+          <h2 id="about-curiosity-heading"></h2>
+          <div class="curiosity-grid" id="about-curiosity-grid"></div>
+        </div>
+      </section>
+
+      <!-- ===================== CONTACT ===================== -->
+      <section data-page="contact" id="contact">
+        <h1 id="contact-title"></h1>
+        <p class="contact-lede" id="contact-lede"></p>
+        <ul class="contact-list" id="contact-list"></ul>
+      </section>
+    </main>
+
+    <footer>
+      <p id="footer-name"></p>
+      <p id="footer-updated"></p>
+    </footer>
+
+    <script src="js/content.js?v=dev"></script>
+    <script src="js/icons.js?v=dev"></script>
+    <script src="js/site.js?v=dev"></script>
+    <script src="js/experiment.js?v=dev"></script>
+  </body>
+</html>

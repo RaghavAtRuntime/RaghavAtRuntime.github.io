@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="../favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Archivo:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="../js/theme-init.js?v=dev"></script>
+    <title>Where Should a Reviewer Look? Triage for Manual Journal Entries | Raghav Sinha</title>
+    <meta name="description" content="Rules, a rejection model and anomaly detection, joined by cost-based thresholds so reviewer time goes to the riskiest manual journal entries first." />
+    <link rel="stylesheet" href="../css/theme.css?v=dev" />
+    <link rel="stylesheet" href="../css/theme-dark.css?v=dev" />
+    <link rel="stylesheet" href="../css/article.css?v=dev" />
+  </head>
+  <body class="article-page">
+    <main class="page-shell">
+      <a class="back-link" href="../index.html#case-studies">← Back to the site</a>
+
+      <article class="article">
+        <header class="article-header">
+          <div>
+            <span class="eyebrow">Case study</span>
+            <h1>Where Should a Reviewer Look? Triage for Manual Journal Entries</h1>
+            <p class="subtitle">TD Bank Group · AI2 Corporate Finance & Data Science</p>
+          </div>
+          <div class="article-stat">
+            <span class="article-stat-value">$4.96M</span>
+            <span class="article-stat-label">annual review-capacity base the triage system is designed to focus on the highest-risk entries</span>
+          </div>
+        </header>
+
+        <div class="tag-list">
+          <span class="tag">Anomaly detection</span>
+          <span class="tag">Supervised learning</span>
+          <span class="tag">Cost-sensitive thresholds</span>
+          <span class="tag">Out-of-time validation</span>
+          <span class="tag">Human in the loop</span>
+        </div>
+
+        <div class="article-body">
+          <p><i>Every manual journal entry gets a careful human look. That is the right instinct, and it is also why review queues are long: the risky entries wait in the same line as the routine ones.</i></p>
+
+          <p>Manual journal entries (MJEs) are adjustments that people post by hand rather than through an automated system. Because a person keys them, they carry more risk of error than automated postings, and banks review them closely before they land in the books. Some get sent back. The question I put to the team was not whether to keep reviewing; it was <b>whether we could tell reviewers where to look first.</b></p>
+
+          <h2>Three layers, each doing one job</h2>
+          <p>I initiated the project and architected the system end to end, from scoping to solution design. No single model handles every kind of problem entry well, so the design splits the work:</p>
+          <ul>
+            <li><b>Deterministic rules</b> for the failure patterns everyone already knows. They are cheap, explainable and do not need a model.</li>
+            <li><b>A supervised rejection model</b> that learns from past review outcomes and scores how likely each new entry is to be sent back.</li>
+            <li><b>Anomaly detection</b> for entries that look unlike anything seen before. A rejection model can only recognise the kinds of mistakes it has seen; this layer catches what it hasn't.</li>
+          </ul>
+          <p>The layers feed one queue, ordered by risk, so a reviewer opens the entries most likely to matter first.</p>
+
+          <h2>Keeping it honest</h2>
+          <p>A triage model that looks good in a notebook and fails in production is worse than no model, because people learn to trust it. Most of the design effort went into making sure the reported performance is the performance a reviewer will actually see.</p>
+          <h3>Leakage-safe features</h3>
+          <p>Every feature is built only from information available at the moment an entry is posted. Anything that is only known after review, even indirectly, stays out. It is the most common way these models fool their builders.</p>
+          <h3>Out-of-time validation</h3>
+          <p>The model is trained on earlier periods and tested on later ones, never on a random shuffle. Entries change with the calendar (quarter-end looks nothing like mid-month), and only a time-ordered test tells you how the model will do next month. More on this in <a href="../notes/future-doesnt-shuffle.html">The Future Doesn't Shuffle</a>.</p>
+          <h3>Thresholds set by cost, not accuracy</h3>
+          <p>Missing a bad entry and spending a reviewer's time on a clean one do not cost the same. The review threshold is chosen to balance those two costs explicitly, rather than to maximise a headline accuracy figure. The chart at the top of my homepage is an illustrative version of that trade-off; <a href="../notes/accuracy-scoreboard.html">Accuracy Is the Wrong Scoreboard</a> explains why it matters.</p>
+
+          <h2>What changes for reviewers</h2>
+          <p>The aim is not to remove people from review. It is to spend their attention where it counts across a <b>$4.96M annual review-capacity base</b>: the riskiest entries first, the unusual ones surfaced instead of buried, and the routine ones moving faster. It is also part of a broader shift for the team, from describing what happened in the books toward recommending what to do about it.</p>
+
+          <aside class="article-note">
+            <p><b>A note on detail.</b> This write-up describes the approach in general terms. It contains no TD data, features, model outputs or results beyond the figures on my public resume.</p>
+          </aside>
+        </div>
+
+      </article>
+    </main>
+    <script src="../js/article.js?v=dev"></script>
+  </body>
+</html>

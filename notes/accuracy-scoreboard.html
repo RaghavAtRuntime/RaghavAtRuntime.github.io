@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="../favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Archivo:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="../js/theme-init.js?v=dev"></script>
+    <title>Accuracy Is the Wrong Scoreboard | Raghav Sinha</title>
+    <meta name="description" content="Why a model that flags rare, expensive problems should be judged by cost, not accuracy, and how to pick a threshold that reflects it." />
+    <link rel="stylesheet" href="../css/theme.css?v=dev" />
+    <link rel="stylesheet" href="../css/theme-dark.css?v=dev" />
+    <link rel="stylesheet" href="../css/article.css?v=dev" />
+  </head>
+  <body class="article-page">
+    <main class="page-shell">
+      <a class="back-link" href="../index.html#notes">← Back to the site</a>
+
+      <article class="article">
+        <header class="article-header">
+          <div>
+            <span class="eyebrow">Field note</span>
+            <h1>Accuracy Is the Wrong Scoreboard</h1>
+            <p class="subtitle">On cost-sensitive thresholds</p>
+          </div>
+          <div class="article-image article-image--cover">
+            <img src="../assets/covers/accuracy.svg" alt="" />
+          </div>
+        </header>
+
+        <div class="tag-list">
+          <span class="tag">Thresholds</span>
+          <span class="tag">Classification</span>
+          <span class="tag">Decision theory</span>
+        </div>
+
+        <div class="article-body">
+          <p>Suppose 3% of the entries in a review queue are problems. A model that labels every single entry "fine" is 97% accurate. It is also useless.</p>
+          <p>Accuracy counts every mistake as the same mistake. In most business problems, they aren't. Letting a bad entry through might cost a restatement, an audit finding or a very uncomfortable meeting. Flagging a good entry costs a reviewer a few minutes. Those two errors deserve different weights, and the place where the weights show up is the <b>threshold</b>.</p>
+
+          <h2>A model gives scores; people make the cut</h2>
+          <p>Most classifiers don't actually say "yes" or "no". They produce a score, and someone picks the line above which an entry gets flagged. Leave that line at the default 0.5 and you have quietly assumed both errors cost the same. Move it, and you are making a statement about what matters more.</p>
+          <p>The useful way to choose it is to write the costs down:</p>
+          <ul>
+            <li><b>Cost of a miss:</b> what a bad entry that slips through is likely to cost.</li>
+            <li><b>Cost of a false alarm:</b> roughly, a reviewer's time on a clean entry.</li>
+            <li><b>Capacity:</b> how many entries the team can actually look at.</li>
+          </ul>
+          <p>Then pick the threshold that minimises expected cost within that capacity. Often it lands far from 0.5. When misses are expensive, it moves lower and the queue gets longer but safer; when review time is scarce, it moves higher and you accept a few more misses.</p>
+
+          <h2>What to report instead</h2>
+          <p>Accuracy rarely survives this conversation. The numbers that do are the ones a reviewer or a manager would ask about: <i>how many entries will we look at</i>, and <i>what share of the bad ones will we catch?</i> The interactive chart on my homepage is built around exactly those two figures. Drag the threshold and watch them trade against each other.</p>
+          <p>One caveat: this only works if the scores mean what they say. If a model's 0.8 isn't really an 80% chance, the cost arithmetic is off from the start. That is what <a href="does-it-mean-it.html">calibration</a> is for.</p>
+        </div>
+
+        <section class="comments" aria-label="Comments" data-comments-key="accuracy-scoreboard">
+          <h2>Leave a note</h2>
+          <textarea placeholder="Thoughts, counterpoints, better ideas… (saved only in your browser)"></textarea>
+          <div class="comment-actions">
+            <button type="button">Post comment</button>
+          </div>
+          <ul class="comment-list"></ul>
+        </section>
+      </article>
+    </main>
+    <script src="../js/comments.js?v=dev"></script>
+    <script src="../js/article.js?v=dev"></script>
+  </body>
+</html>
