@@ -55,6 +55,25 @@
   document.getElementById("lab-title").textContent = data.title;
   document.getElementById("lab-intro").textContent = data.intro;
 
+  // The test stays folded away until the visitor opens it.
+  var body = document.getElementById("lab-body");
+  var opener = document.getElementById("lab-open");
+  if (body && opener) {
+    opener.textContent = data.open || "Take the test";
+    opener.addEventListener("click", function () {
+      var open = opener.getAttribute("aria-expanded") !== "true";
+      opener.setAttribute("aria-expanded", String(open));
+      opener.textContent = open ? "Close" : data.open || "Take the test";
+      var animate = window.siteAnimateHeight || function (node, show, done) {
+        node.hidden = !show;
+        if (done) done();
+      };
+      animate(body, open, function () {
+        if (open) rows[0].low.focus({ preventScroll: true });
+      });
+    });
+  }
+
   var rows = [];
   var list = el("ol", "lab-questions");
   data.questions.forEach(function (question) {

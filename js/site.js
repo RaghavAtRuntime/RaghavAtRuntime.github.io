@@ -1,8 +1,8 @@
 /*
   Renders the site from window.siteContent (js/content.js) into the empty
-  containers in index.html, then wires up the theme toggle, navigation, mobile
-  menu, scroll reveals and count-up figures. You shouldn't need to edit this
-  file to update the site's content.
+  containers in index.html, then adds the interactions: experience tabs, smooth
+  project cards, theme toggle, navigation, scroll effects and small touches.
+  You shouldn't need to edit this file to update the site's content.
 */
 (function () {
   "use strict";
@@ -11,6 +11,7 @@
   var icons = window.siteIcons;
   var SVG_NS = "http://www.w3.org/2000/svg";
   var reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var canHover = matchMedia("(hover: hover)").matches;
 
   /* ---------- Helpers ---------- */
 
@@ -33,10 +34,10 @@
     return /^https?:/.test(href) || /\.pdf$/.test(href);
   }
 
-  function link(item, className) {
-    var anchor = el("a", className, item.label);
-    anchor.href = item.href;
-    if (item.external || isExternal(item.href)) {
+  function link(href, className, text) {
+    var anchor = el("a", className, text);
+    anchor.href = href;
+    if (isExternal(href)) {
       anchor.target = "_blank";
       anchor.rel = "noopener noreferrer";
     }
@@ -58,11 +59,48 @@
     });
   }
 
-  /* ---------- Home ---------- */
+  var toastTimer;
+  function toast(message) {
+    var node = byId("toast");
+    node.textContent = message;
+    node.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      node.classList.remove("is-visible");
+    }, 2200);
+  }
+
+  // Smoothly open or close an element by animating its height.
+  // Exposed for js/experiment.js.
+  function animateHeight(node, open, done) {
+    if (reduceMotion || !node.animate) {
+      node.hidden = !open;
+      if (done) done();
+      return;
+    }
+    node.hidden = false;
+    var full = node.scrollHeight;
+    var animation = node.animate(
+      [
+        { height: (open ? 0 : full) + "px", opacity: open ? 0 : 1 },
+        { height: (open ? full : 0) + "px", opacity: open ? 1 : 0 },
+      ],
+      { duration: Math.min(650, 280 + full * 0.35), easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+    );
+    node.style.overflow = "hidden";
+    animation.onfinish = function () {
+      node.style.overflow = "";
+      if (!open) node.hidden = true;
+      if (done) done();
+    };
+  }
+  window.siteAnimateHeight = animateHeight;
+
+  /* ---------- Hero ---------- */
 
   function renderHome() {
     var home = content.home;
-    setText("home-title", home.title);
+    setText("home-greeting", home.greeting);
     setText("home-lede", home.lede);
 
     var facts = byId("home-facts");
@@ -80,71 +118,149 @@
     var resume = byId("home-resume");
     resume.textContent = home.resume.label;
     resume.href = home.resume.href;
+    resume.appendChild(svgIcon(icons.contact.arrow));
 
     var photo = byId("home-photo");
     photo.src = home.photo.src;
     photo.alt = home.photo.alt;
+
+    var stats = byId("home-stats");
+    (home.stats || []).forEach(function (stat) {
+      var item = el("li", "stat");
+      var value = el("span", "stat-value", (stat.prefix || "") + stat.value.toLocaleString("en-US") + (stat.suffix || ""));
+      value.dataset.countTo = stat.value;
+      value.dataset.prefix = stat.prefix || "";
+      value.dataset.suffix = stat.suffix || "";
+      item.appendChild(value);
+      item.appendChild(el("span", "stat-label", stat.label));
+      stats.appendChild(item);
+    });
   }
 
-  /* ---------- Experience ---------- */
+  // The phrase after the lede cycles through home.rotating.
+  function setupRotator() {
+    var phrases = content.home.rotating || [];
+    var target = byId("home-rotator");
+    if (!phrases.length) return;
+    var index = 0;
+
+    function show(text) {
+      var word = el("span", "rotator-word", text);
+      target.textContent = "";
+      target.appendChild(word);
+    }
+    show(phrases[0]);
+    if (reduceMotion || phrases.length < 2) return;
+
+    setInterval(function () {
+      if (document.hidden) return;
+      var current = target.firstChild;
+      if (current) current.classList.add("is-leaving");
+      setTimeout(function () {
+        index = (index + 1) % phrases.length;
+        show(phrases[index]);
+      }, 340);
+    }, 3600);
+  }
+
+  /* ---------- Experience tabs ---------- */
 
   function renderExperience() {
     var experience = content.experience;
     setText("experience-title", experience.title);
     setText("experience-intro", experience.intro);
 
-    var timeline = byId("experience-timeline");
-    experience.roles.forEach(function (role, index) {
-      var item = el("article", "journey-item");
-      var number = index + 1;
-      item.appendChild(el("span", "journey-number", (number < 10 ? "0" : "") + number));
+    var list = byId("experience-tablist");
+    var panels = byId("experience-panels");
+    var indicator = byId("tab-indicator");
+    var tabs = [];
+    var panelNodes = [];
 
-      var body = el("div", "journey-body");
-      body.appendChild(el("p", "journey-label", role.org + (role.location ? " · " + role.location : "")));
-      body.appendChild(el("h3", null, role.title));
-      body.appendChild(el("p", "journey-role", role.dates));
+    experience.roles.forEach(function (role, i) {
+      var orgShort = role.org.split(" · ")[0];
+      var tab = el("button", "tab");
+      tab.type = "button";
+      tab.id = "tab-" + i;
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", "panel-" + i);
+      tab.appendChild(el("span", "tab-name", orgShort));
+      tab.appendChild(el("span", "tab-dates", role.dates));
+      list.appendChild(tab);
+      tabs.push(tab);
 
-      var points = el("ul", "journey-points");
+      var panel = el("div", "tab-panel");
+      panel.id = "panel-" + i;
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", tab.id);
+      panel.appendChild(el("p", "panel-org", role.org + (role.location ? " · " + role.location : "")));
+      panel.appendChild(el("h3", null, role.title));
+      panel.appendChild(el("p", "panel-dates", role.dates));
+      var points = el("ul", "panel-points");
       (role.points || []).forEach(function (point) {
         points.appendChild(el("li", null, point));
       });
-      body.appendChild(points);
-
-      if (role.links && role.links.length) {
-        var more = el("p", "journey-read-more");
-        role.links.forEach(function (item, i) {
-          if (i) more.appendChild(document.createTextNode(" · "));
-          more.appendChild(link({ label: item.label + " \u2192", href: item.href }));
-        });
-        body.appendChild(more);
-      }
-
-      var tags = el("div", "journey-themes");
-      appendTags(tags, role.tags);
-      body.appendChild(tags);
-      item.appendChild(body);
-      timeline.appendChild(item);
+      panel.appendChild(points);
+      var footer = el("div", "panel-footer");
+      appendTags(footer, role.tags);
+      (role.links || []).forEach(function (item) {
+        var anchor = link(item.href, "panel-link", item.label + " ");
+        anchor.appendChild(el("span", null, "→"));
+        footer.appendChild(anchor);
+      });
+      panel.appendChild(footer);
+      panels.appendChild(panel);
+      panelNodes.push(panel);
     });
 
-    var education = experience.education;
-    setText("education-heading", education.heading);
-    var list = byId("education-list");
-    education.items.forEach(function (entry) {
-      var item = el("div", "credential");
-      var icon = el("span", "credential-icon");
-      icon.appendChild(svgIcon(icons.fact[entry.icon]));
-      item.appendChild(icon);
-      var text = el("div", "credential-content");
-      text.appendChild(el("span", "credential-label", entry.label));
-      text.appendChild(el("strong", null, entry.value));
-      if (entry.detail) text.appendChild(el("span", "credential-detail", entry.detail));
-      if (entry.tags) {
-        var tags = el("div", "credential-distinctions");
-        appendTags(tags, entry.tags);
-        text.appendChild(tags);
+    var active = 0;
+    function select(i, focus) {
+      active = i;
+      tabs.forEach(function (tab, j) {
+        var on = j === i;
+        tab.setAttribute("aria-selected", String(on));
+        tab.tabIndex = on ? 0 : -1;
+        panelNodes[j].classList.toggle("is-active", on);
+        panelNodes[j].hidden = false;
+        panelNodes[j].setAttribute("aria-hidden", String(!on));
+        if (on) panelNodes[j].removeAttribute("inert");
+        else panelNodes[j].setAttribute("inert", "");
+      });
+      var tab = tabs[i];
+      indicator.style.height = tab.offsetHeight + "px";
+      indicator.style.transform = "translateY(" + tab.offsetTop + "px)";
+      if (focus) tab.focus();
+      // On phones, keep the selected pill in view.
+      if (list.scrollWidth > list.clientWidth) {
+        list.scrollTo({
+          left: tab.offsetLeft - 24,
+          behavior: reduceMotion ? "auto" : "smooth",
+        });
       }
-      item.appendChild(text);
-      list.appendChild(item);
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () {
+        select(i);
+      });
+    });
+    list.addEventListener("keydown", function (event) {
+      var keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+      if (event.key in keys) {
+        event.preventDefault();
+        select((active + keys[event.key] + tabs.length) % tabs.length, true);
+      } else if (event.key === "Home" || event.key === "End") {
+        event.preventDefault();
+        select(event.key === "Home" ? 0 : tabs.length - 1, true);
+      }
+    });
+    window.addEventListener("resize", function () {
+      select(active);
+    });
+    select(0);
+
+    var chips = byId("experience-credentials");
+    (experience.credentials || []).forEach(function (text) {
+      chips.appendChild(el("li", null, text));
     });
   }
 
@@ -157,25 +273,48 @@
 
     var list = byId("work-list");
     work.items.forEach(function (project) {
-      var details = el("details", "case-study");
+      var details = el("details", "work-item spotlight");
       details.id = project.slug;
       var summary = el("summary");
-      summary.appendChild(el("span", "case-title", project.title));
-      var meta = el("span", "case-meta", project.meta);
-      meta.appendChild(el("span", "case-toggle"));
-      summary.appendChild(meta);
+      summary.appendChild(el("span", "work-title", project.title));
+      summary.appendChild(el("span", "work-meta", project.meta));
+      var toggle = el("span", "work-toggle");
+      toggle.setAttribute("aria-hidden", "true");
+      summary.appendChild(toggle);
       details.appendChild(summary);
 
-      var body = el("div", "case-body");
+      var body = el("div", "work-body");
+      var inner = el("div", "work-body-inner");
       project.paragraphs.forEach(function (paragraph) {
-        body.appendChild(el("p", null, paragraph));
+        inner.appendChild(el("p", null, paragraph));
       });
-      var tags = el("div");
+      var tags = el("div", "work-tags");
       appendTags(tags, project.tags);
-      body.appendChild(tags);
-      if (project.link) body.appendChild(link(project.link, "case-pdf-link"));
+      inner.appendChild(tags);
+      if (project.link) {
+        var anchor = link(project.link.href, "work-link", project.link.label);
+        anchor.appendChild(svgIcon(icons.contact.arrow));
+        inner.appendChild(anchor);
+      }
+      body.appendChild(inner);
       details.appendChild(body);
       list.appendChild(details);
+
+      // Animate opening and closing instead of snapping.
+      summary.addEventListener("click", function (event) {
+        if (reduceMotion || !body.animate) return;
+        event.preventDefault();
+        if (details.open) {
+          animateHeight(body, false, function () {
+            details.open = false;
+            body.hidden = false;
+          });
+          details.classList.add("is-closing");
+        } else {
+          details.open = true;
+          animateHeight(body, true);
+        }
+      });
     });
 
     var archive = byId("work-archive-list");
@@ -186,76 +325,85 @@
     setText("work-archive-heading", work.archiveHeading);
     work.archive.forEach(function (item) {
       var li = el("li");
-      li.appendChild(link({ label: item.title + " \u2197", href: item.href }));
+      var anchor = link(item.href, null);
+      anchor.appendChild(el("span", null, item.title));
+      anchor.appendChild(svgIcon(icons.contact.arrow));
+      li.appendChild(anchor);
       archive.appendChild(li);
     });
   }
 
-  /* ---------- Skills ---------- */
+  /* ---------- Skills, off the clock, contact ---------- */
 
   function renderSkills() {
     var skills = content.skills;
     setText("skills-title", skills.title);
-    var grid = byId("skills-grid");
-    skills.categories.forEach(function (category, index) {
-      var column = el("article", "capability");
-      var header = el("div", "capability-header");
-      var icon = el("span", "capability-icon");
-      icon.appendChild(svgIcon(icons.skill[category.icon]));
-      header.appendChild(icon);
-      header.appendChild(el("span", "capability-number", "0" + (index + 1)));
-      column.appendChild(header);
-      column.appendChild(el("h3", null, category.name));
-      var tags = el("div", "capability-tags");
+    var list = byId("skills-list");
+    skills.categories.forEach(function (category) {
+      var row = el("div", "skill-row");
+      row.appendChild(el("dt", null, category.name));
+      var tags = el("dd");
       appendTags(tags, category.tags);
-      column.appendChild(tags);
-      grid.appendChild(column);
+      row.appendChild(tags);
+      list.appendChild(row);
     });
   }
-
-  /* ---------- Off the clock ---------- */
 
   function renderOffTheClock() {
-    var section = content.creativeWork;
+    var section = content.offTheClock;
     setText("off-the-clock-title", section.title);
     setText("off-the-clock-intro", section.intro);
-
     var list = byId("off-the-clock-list");
     section.items.forEach(function (item) {
-      var card = item.link ? link(item.link, "feature-item") : el("article", "feature-item feature-item--static");
-      card.textContent = "";
-      if (item.link) card.setAttribute("aria-label", item.title + " — " + item.meta);
-      if (item.media && item.media.src) {
-        var media = el("span", "feature-media feature-media--image");
-        media.setAttribute("aria-hidden", "true");
-        if (item.media.aspectRatio) media.style.aspectRatio = item.media.aspectRatio;
-        var image = el("img");
-        image.src = item.media.src;
-        image.alt = "";
-        image.loading = "lazy";
-        media.appendChild(image);
-        card.appendChild(media);
-      }
-      card.appendChild(el("h2", null, item.title));
-      if (item.meta) card.appendChild(el("p", "feature-meta", item.meta));
-      if (item.summary) card.appendChild(el("p", "feature-summary", item.summary));
-      if (item.link) card.appendChild(el("span", "feature-cta", item.link.label + " \u2197"));
-      list.appendChild(card);
+      var li = el("li");
+      var card = item.link ? link(item.link, "hobby spotlight") : el("div", "hobby spotlight");
+      var icon = el("span", "hobby-icon");
+      icon.appendChild(svgIcon(icons.hobby[item.icon]));
+      card.appendChild(icon);
+      card.appendChild(el("span", "hobby-title", item.title));
+      card.appendChild(el("span", "hobby-caption", item.caption));
+      if (item.link) card.appendChild(el("span", "hobby-cta", "Listen ↗"));
+      li.appendChild(card);
+      list.appendChild(li);
     });
   }
-
-  /* ---------- Contact and footer ---------- */
 
   function renderContact() {
     var contact = content.contact;
     setText("contact-title", contact.title);
     setText("contact-lede", contact.lede);
-    var list = byId("contact-list");
+
+    var email = byId("contact-email");
+    email.textContent = contact.email;
+    email.href = "mailto:" + contact.email;
+
+    var copy = byId("copy-email");
+    copy.appendChild(svgIcon(icons.contact.copy));
+    copy.addEventListener("click", function () {
+      var done = function () {
+        copy.textContent = "";
+        copy.appendChild(svgIcon(icons.contact.check));
+        toast("Email copied to clipboard");
+        setTimeout(function () {
+          copy.textContent = "";
+          copy.appendChild(svgIcon(icons.contact.copy));
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(contact.email).then(done, function () {
+          location.href = email.href;
+        });
+      } else {
+        location.href = email.href;
+      }
+    });
+
+    var list = byId("contact-links");
     contact.links.forEach(function (item) {
       var li = el("li");
-      li.appendChild(svgIcon(icons.contact[item.type], "icon"));
-      var anchor = link(item);
-      anchor.appendChild(el("span", "contact-sub", item.sublabel));
+      var anchor = link(item.href, null);
+      anchor.appendChild(svgIcon(icons.contact[item.type]));
+      anchor.appendChild(document.createTextNode(item.label));
       li.appendChild(anchor);
       list.appendChild(li);
     });
@@ -263,19 +411,18 @@
 
   function renderFooter() {
     var footer = content.footer;
-    setText("footer-name", footer.name + " - " + footer.location);
+    setText("footer-name", footer.name + " · " + footer.location);
     setText("footer-updated", footer.updated);
   }
 
-  /* ---------- Behaviour ---------- */
+  /* ---------- Theme ---------- */
 
   function setupThemeToggle() {
     var root = document.documentElement;
     var toggle = byId("theme-toggle");
 
-    function applyTheme(theme) {
-      var label =
-        theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+    function apply(theme) {
+      var label = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
       root.setAttribute("data-theme", theme);
       toggle.setAttribute("aria-label", label);
       toggle.setAttribute("title", label);
@@ -288,29 +435,59 @@
     try {
       saved = localStorage.getItem("raghav-theme");
     } catch (error) {}
-    if (!saved) {
-      saved = matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
-    }
-    applyTheme(saved === "dark" ? "dark" : "light");
+    if (!saved) saved = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    apply(saved === "dark" ? "dark" : "light");
 
     toggle.addEventListener("click", function () {
-      applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      if (reduceMotion || !document.startViewTransition) {
+        apply(next);
+        return;
+      }
+      // Circular reveal from the toggle button.
+      var box = toggle.getBoundingClientRect();
+      var x = box.left + box.width / 2;
+      var y = box.top + box.height / 2;
+      var radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      var transition = document.startViewTransition(function () {
+        apply(next);
+      });
+      transition.ready.then(function () {
+        document.documentElement.animate(
+          { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + radius + "px at " + x + "px " + y + "px)"] },
+          { duration: 600, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" },
+        );
+      });
     });
   }
 
+  /* ---------- Navigation ---------- */
+
   function setupNavigation() {
-    var navLinks = document.querySelectorAll("nav a[data-nav]");
+    var nav = byId("primary-nav");
+    var navLinks = nav.querySelectorAll("a[data-nav]");
+    var indicator = byId("nav-indicator");
 
     function setCurrent(page) {
+      var current = null;
       navLinks.forEach(function (anchor) {
-        if (anchor.dataset.page === page) anchor.setAttribute("aria-current", "page");
-        else anchor.removeAttribute("aria-current");
+        var on = anchor.dataset.page === page;
+        if (on) {
+          anchor.setAttribute("aria-current", "page");
+          current = anchor;
+        } else {
+          anchor.removeAttribute("aria-current");
+        }
       });
+      if (current) {
+        indicator.style.width = current.offsetWidth + "px";
+        indicator.style.transform = "translateX(" + current.offsetLeft + "px)";
+        indicator.style.opacity = "1";
+      } else {
+        indicator.style.opacity = "0";
+      }
     }
 
-    // Highlight the nav link for the section crossing the middle of the viewport.
     var observer = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
@@ -330,14 +507,12 @@
       var details = byId(parts[1]);
       var target = details && details.tagName === "DETAILS" ? details : byId(parts[0]);
       if (!target) return;
-      if (target === details) details.open = true;
+      if (target === details && !details.open) details.querySelector("summary").click();
       requestAnimationFrame(function () {
-        target.scrollIntoView({ block: "start" });
+        target.scrollIntoView({ block: "start", behavior: reduceMotion ? "auto" : "smooth" });
       });
     }
-
     window.addEventListener("hashchange", openDeepLink);
-    // Clicking a deep link that is already in the URL doesn't fire hashchange.
     document.addEventListener("click", function (event) {
       var anchor = event.target.closest('a[href^="#"]');
       if (anchor && anchor.hash === location.hash && anchor.hash.includes(":")) {
@@ -348,171 +523,8 @@
     openDeepLink();
   }
 
-  // Figures like "3,000+" and "50%" count up the first time they scroll into view.
-  function setupCountUp() {
-    if (reduceMotion || !("IntersectionObserver" in window)) return;
-    var pattern = /(\d{1,3}(?:,\d{3})+|\d+)([+%])/g;
-    var walker = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT);
-    var textNodes = [];
-    while (walker.nextNode()) {
-      if (pattern.test(walker.currentNode.nodeValue)) textNodes.push(walker.currentNode);
-      pattern.lastIndex = 0;
-    }
-
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        observer.unobserve(entry.target);
-        var node = entry.target;
-        var target = Number(node.dataset.value.replace(/,/g, ""));
-        var grouped = node.dataset.value.indexOf(",") !== -1;
-        var suffix = node.dataset.suffix;
-        var start = performance.now();
-        (function tick(now) {
-          var progress = Math.min((now - start) / 1200, 1);
-          var current = Math.round(target * (1 - Math.pow(1 - progress, 3)));
-          node.textContent = (grouped ? current.toLocaleString("en-US") : current) + suffix;
-          if (progress < 1) requestAnimationFrame(tick);
-        })(start);
-      });
-    });
-
-    textNodes.forEach(function (textNode) {
-      var fragment = document.createDocumentFragment();
-      var text = textNode.nodeValue;
-      var last = 0;
-      text.replace(pattern, function (match, value, suffix, offset) {
-        fragment.appendChild(document.createTextNode(text.slice(last, offset)));
-        var span = el("span", "count-up", match);
-        span.dataset.value = value;
-        span.dataset.suffix = suffix;
-        fragment.appendChild(span);
-        observer.observe(span);
-        last = offset + match.length;
-      });
-      fragment.appendChild(document.createTextNode(text.slice(last)));
-      textNode.parentNode.replaceChild(fragment, textNode);
-    });
-  }
-
-  // Sections and cards ease in as they scroll into view. Skipped entirely
-  // under reduced motion, so content is never hidden.
-  function setupReveal() {
-    if (reduceMotion || !("IntersectionObserver" in window)) return;
-
-    var groups = [
-      "section[data-page]:not(#home) > h1",
-      "section[data-page]:not(#home) > .section-intro",
-      ".journey-item",
-      ".credential",
-      "details.case-study",
-      ".research-strip",
-      ".lab-card",
-      ".capability",
-      ".feature-item",
-      ".contact-lede",
-      ".contact-list li",
-    ];
-
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          var node = entry.target;
-          observer.unobserve(node);
-          node.classList.add("is-visible");
-          // Once revealed, hand transforms back to the element's own hover styles.
-          var delay = parseFloat(node.style.getPropertyValue("--reveal-delay"));
-          setTimeout(
-            function () {
-              node.classList.remove("reveal", "is-visible");
-              node.style.removeProperty("--reveal-delay");
-            },
-            delay * 1000 + 800,
-          );
-        });
-      },
-      { rootMargin: "0px 0px -8% 0px" },
-    );
-
-    groups.forEach(function (selector) {
-      document.querySelectorAll(selector).forEach(function (node) {
-        // Anything already on screen when the page loads stays put.
-        if (node.getBoundingClientRect().top < window.innerHeight) return;
-        // Stagger siblings of the same kind (e.g. a row of cards).
-        var index = Array.prototype.indexOf.call(
-          node.parentNode.querySelectorAll(":scope > " + node.tagName),
-          node,
-        );
-        node.style.setProperty(
-          "--reveal-delay",
-          Math.min(index, 5) * 0.07 + "s",
-        );
-        node.classList.add("reveal");
-        observer.observe(node);
-      });
-    });
-  }
-
-  // Figures like "220+" and "40%" count up the first time they scroll into view.
-  function setupCountUp() {
-    if (reduceMotion || !("IntersectionObserver" in window)) return;
-
-    var pattern = /(\d{1,3}(?:,\d{3})+|\d+)([+%])/g;
-    var walker = document.createTreeWalker(
-      document.querySelector("main"),
-      NodeFilter.SHOW_TEXT,
-    );
-    var textNodes = [];
-    while (walker.nextNode()) {
-      if (pattern.test(walker.currentNode.nodeValue)) {
-        textNodes.push(walker.currentNode);
-      }
-      pattern.lastIndex = 0;
-    }
-
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        observer.unobserve(entry.target);
-        var node = entry.target;
-        var target = Number(node.dataset.value.replace(/,/g, ""));
-        var grouped = node.dataset.value.indexOf(",") !== -1;
-        var suffix = node.dataset.suffix;
-        var start = performance.now();
-        (function tick(now) {
-          var progress = Math.min((now - start) / 1200, 1);
-          var eased = 1 - Math.pow(1 - progress, 3);
-          var current = Math.round(target * eased);
-          node.textContent =
-            (grouped ? current.toLocaleString("en-US") : current) + suffix;
-          if (progress < 1) requestAnimationFrame(tick);
-        })(start);
-      });
-    });
-
-    textNodes.forEach(function (textNode) {
-      var fragment = document.createDocumentFragment();
-      var text = textNode.nodeValue;
-      var last = 0;
-      text.replace(pattern, function (match, value, suffix, offset) {
-        fragment.appendChild(document.createTextNode(text.slice(last, offset)));
-        // The real figure stays in place until the animation starts.
-        var span = el("span", "count-up", match);
-        span.dataset.value = value;
-        span.dataset.suffix = suffix;
-        fragment.appendChild(span);
-        observer.observe(span);
-        last = offset + match.length;
-      });
-      fragment.appendChild(document.createTextNode(text.slice(last)));
-      textNode.parentNode.replaceChild(fragment, textNode);
-    });
-  }
-
-  // Small screens: the nav collapses into a drop-down menu behind a toggle button.
   function setupMobileMenu() {
-    var header = document.querySelector(".topbar");
+    var header = byId("topbar");
     var toggle = byId("nav-toggle");
     var nav = byId("primary-nav");
 
@@ -521,7 +533,6 @@
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     }
-
     toggle.addEventListener("click", function () {
       setOpen(!header.classList.contains("nav-open"));
     });
@@ -537,13 +548,137 @@
         toggle.focus();
       }
     });
-    var desktop = matchMedia("(min-width: 761px)");
-    var close = function () {
-      setOpen(false);
-    };
-    // Safari before 14 only supports the older addListener API.
-    if (desktop.addEventListener) desktop.addEventListener("change", close);
-    else desktop.addListener(close);
+  }
+
+  /* ---------- Scroll effects ---------- */
+
+  // Progress bar, compact header and back-to-top button, in one rAF-throttled handler.
+  function setupScrollEffects() {
+    var bar = byId("scroll-progress");
+    var header = byId("topbar");
+    var toTop = byId("to-top");
+    var ticking = false;
+
+    function update() {
+      ticking = false;
+      var max = document.documentElement.scrollHeight - innerHeight;
+      var y = scrollY;
+      bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
+      header.classList.toggle("is-scrolled", y > 12);
+      toTop.classList.toggle("is-visible", y > innerHeight * 0.9);
+    }
+    addEventListener(
+      "scroll",
+      function () {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+    addEventListener("resize", update);
+    update();
+
+    toTop.addEventListener("click", function () {
+      scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      byId("home").focus({ preventScroll: true });
+    });
+  }
+
+  // Sections and cards ease in as they scroll into view.
+  function setupReveal() {
+    if (reduceMotion || !("IntersectionObserver" in window)) return;
+    var selectors = [
+      ".section-head",
+      ".tabs",
+      ".chip-row",
+      ".work-item",
+      ".archive",
+      ".lab-card",
+      ".skill-row",
+      ".hobby-row > li",
+      ".contact-card",
+    ];
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var node = entry.target;
+          observer.unobserve(node);
+          node.classList.add("is-visible");
+          var delay = parseFloat(node.style.getPropertyValue("--reveal-delay")) || 0;
+          setTimeout(function () {
+            node.classList.remove("reveal", "is-visible");
+            node.style.removeProperty("--reveal-delay");
+          }, delay * 1000 + 900);
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    selectors.forEach(function (selector) {
+      document.querySelectorAll(selector).forEach(function (node) {
+        if (node.getBoundingClientRect().top < innerHeight) return;
+        var siblings = node.parentNode.querySelectorAll(":scope > " + node.tagName);
+        var index = Array.prototype.indexOf.call(siblings, node);
+        node.style.setProperty("--reveal-delay", Math.min(index, 5) * 0.07 + "s");
+        node.classList.add("reveal");
+        observer.observe(node);
+      });
+    });
+  }
+
+  // Hero stats count up the first time they're on screen.
+  function setupCountUp() {
+    var nodes = document.querySelectorAll("[data-count-to]");
+    if (reduceMotion || !("IntersectionObserver" in window)) return;
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        var node = entry.target;
+        var target = Number(node.dataset.countTo);
+        var start = performance.now();
+        (function tick(now) {
+          var progress = Math.min((now - start) / 1400, 1);
+          var value = Math.round(target * (1 - Math.pow(1 - progress, 3)));
+          node.textContent = node.dataset.prefix + value.toLocaleString("en-US") + node.dataset.suffix;
+          if (progress < 1) requestAnimationFrame(tick);
+        })(start);
+      });
+    });
+    nodes.forEach(function (node) {
+      observer.observe(node);
+    });
+  }
+
+  // A soft light follows the cursor across cards, and the portrait tilts slightly.
+  function setupPointerEffects() {
+    if (!canHover || reduceMotion) return;
+    document.addEventListener(
+      "pointermove",
+      function (event) {
+        var card = event.target.closest && event.target.closest(".spotlight");
+        if (!card) return;
+        var box = card.getBoundingClientRect();
+        card.style.setProperty("--mx", event.clientX - box.left + "px");
+        card.style.setProperty("--my", event.clientY - box.top + "px");
+      },
+      { passive: true },
+    );
+
+    var photo = byId("hero-photo");
+    photo.addEventListener("pointermove", function (event) {
+      var box = photo.getBoundingClientRect();
+      var x = (event.clientX - box.left) / box.width - 0.5;
+      var y = (event.clientY - box.top) / box.height - 0.5;
+      photo.style.setProperty("--tilt-y", (x * 10).toFixed(2) + "deg");
+      photo.style.setProperty("--tilt-x", (-y * 10).toFixed(2) + "deg");
+    });
+    photo.addEventListener("pointerleave", function () {
+      photo.style.setProperty("--tilt-x", "0deg");
+      photo.style.setProperty("--tilt-y", "0deg");
+    });
   }
 
   // Each part runs independently, so a problem in one can't stop the rest.
@@ -558,8 +693,11 @@
     setupThemeToggle,
     setupNavigation,
     setupMobileMenu,
+    setupRotator,
+    setupScrollEffects,
     setupCountUp,
     setupReveal,
+    setupPointerEffects,
   ].forEach(function (step) {
     try {
       step();
@@ -570,13 +708,9 @@
 
   // For anyone who opens the console: hello.
   try {
+    console.log("%craghav@runtime:~$ %cwhoami", "color:#55613f;font-weight:700", "color:inherit");
     console.log(
-      "%craghav@runtime:~$ %cwhoami",
-      "color:#2e5b55;font-weight:600",
-      "color:inherit",
-    );
-    console.log(
-      "You opened the console, so you're my kind of visitor. The whole site is plain HTML, CSS and JS: github.com/RaghavAtRuntime/raghavatruntime.github.io",
+      "You opened the console, so you're my kind of visitor. The site is plain HTML, CSS and JS: github.com/RaghavAtRuntime/raghavatruntime.github.io",
     );
   } catch (error) {}
 })();
