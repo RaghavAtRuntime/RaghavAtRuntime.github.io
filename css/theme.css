@@ -1,32 +1,37 @@
 /*
   Palette, fonts and widths. Change colours here only.
+  Classic pastels, after simran-kriplani.github.io: cream paper, sage/olive
+  accents, a dusty plum highlight and soft peach and rose tints.
   Dark mode applies when the visitor's system prefers dark and they haven't
   picked light, or when the theme toggle sets data-theme="dark" on <html>.
 */
 
 :root {
-  --bg: #f6f4ef; /* page */
-  --bg-alt: #eeeae1; /* tinted sections */
-  --surface: #ffffff; /* cards */
-  --ink: #0e1222; /* headings, body */
-  --ink-soft: #4b5168; /* secondary text */
-  --rule: #e1dccf; /* borders */
+  --bg: #f3efe4; /* page */
+  --bg-alt: #eae3d0; /* tinted areas */
+  --surface: #fbf8f1; /* cards */
+  --ink: #120d0f; /* headings, body */
+  --ink-soft: #4a3d3d; /* secondary text */
+  --rule: #d6c7ad; /* borders */
 
-  --accent: #3d4dff; /* cobalt: buttons, links, active states */
-  --accent-strong: #2531c7;
-  --accent-soft: rgba(61, 77, 255, 0.1);
-  --on-accent: #ffffff;
-  --hot: #ff5b3a; /* coral highlight */
-  --hot-soft: rgba(255, 91, 58, 0.12);
-  --violet: #8b3dff;
-  --mint: #12b886;
-  --gradient: linear-gradient(115deg, var(--accent) 0%, var(--violet) 48%, var(--hot) 100%);
+  --accent: #55613f; /* olive: buttons, links, active states */
+  --accent-strong: #3f4a2d;
+  --accent-soft: rgba(85, 97, 63, 0.12);
+  --on-accent: #f7f3ea;
+  --hot: #674452; /* dusty plum highlight */
+  --hot-soft: rgba(103, 68, 82, 0.1);
+  --violet: #8a6f63; /* bridge tone for gradients */
+  --gradient: linear-gradient(115deg, #55613f 0%, #7d6f55 50%, #674452 100%);
 
-  --shadow-sm: 0 1px 2px rgba(14, 18, 34, 0.06), 0 2px 8px rgba(14, 18, 34, 0.04);
-  --shadow-lg: 0 20px 50px rgba(14, 18, 34, 0.12);
-  --glow-1: rgba(61, 77, 255, 0.28);
-  --glow-2: rgba(255, 91, 58, 0.22);
-  --glow-3: rgba(139, 61, 255, 0.2);
+  /* Soft pastel wash for the contact card and hero glow. */
+  --pastel: linear-gradient(125deg, #e3e8d2 0%, #f2e1cf 50%, #ecd8de 100%);
+  --pastel-ink: #2b2226;
+  --glow-1: rgba(174, 189, 138, 0.45); /* sage */
+  --glow-2: rgba(242, 207, 183, 0.6); /* peach */
+  --glow-3: rgba(222, 186, 199, 0.45); /* rose */
+
+  --shadow-sm: 0 1px 2px rgba(33, 28, 20, 0.05), 0 2px 8px rgba(33, 28, 20, 0.04);
+  --shadow-lg: 0 18px 40px rgba(42, 35, 27, 0.12);
 
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
   --font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
@@ -38,44 +43,50 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0a0c16;
-    --bg-alt: #0f1224;
-    --surface: #141831;
-    --ink: #eef0fb;
-    --ink-soft: #a6acc8;
-    --rule: #252a48;
-    --accent: #7f8cff;
-    --accent-strong: #b3baff;
-    --accent-soft: rgba(127, 140, 255, 0.14);
-    --on-accent: #0a0c16;
-    --hot: #ff7d5c;
-    --hot-soft: rgba(255, 125, 92, 0.14);
-    --violet: #b48cff;
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-    --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.5);
-    --glow-1: rgba(98, 112, 255, 0.35);
-    --glow-2: rgba(255, 109, 72, 0.22);
-    --glow-3: rgba(160, 100, 255, 0.28);
+    --bg: #121819;
+    --bg-alt: #1b2425;
+    --surface: #1d2727;
+    --ink: #f6efe7;
+    --ink-soft: #d0c0a7;
+    --rule: #3a4642;
+    --accent: #aebd8a;
+    --accent-strong: #dfe9c6;
+    --accent-soft: rgba(174, 189, 138, 0.14);
+    --on-accent: #121819;
+    --hot: #d8a5ae;
+    --hot-soft: rgba(216, 165, 174, 0.12);
+    --violet: #cdb29c;
+    --gradient: linear-gradient(115deg, #aebd8a 0%, #cdb29c 50%, #d8a5ae 100%);
+    --pastel: linear-gradient(125deg, #243026 0%, #2e2a25 50%, #2f2529 100%);
+    --pastel-ink: #f6efe7;
+    --glow-1: rgba(174, 189, 138, 0.16);
+    --glow-2: rgba(205, 178, 156, 0.12);
+    --glow-3: rgba(216, 165, 174, 0.14);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.35);
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #0a0c16;
-  --bg-alt: #0f1224;
-  --surface: #141831;
-  --ink: #eef0fb;
-  --ink-soft: #a6acc8;
-  --rule: #252a48;
-  --accent: #7f8cff;
-  --accent-strong: #b3baff;
-  --accent-soft: rgba(127, 140, 255, 0.14);
-  --on-accent: #0a0c16;
-  --hot: #ff7d5c;
-  --hot-soft: rgba(255, 125, 92, 0.14);
-  --violet: #b48cff;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.5);
-  --glow-1: rgba(98, 112, 255, 0.35);
-  --glow-2: rgba(255, 109, 72, 0.22);
-  --glow-3: rgba(160, 100, 255, 0.28);
+  --bg: #121819;
+  --bg-alt: #1b2425;
+  --surface: #1d2727;
+  --ink: #f6efe7;
+  --ink-soft: #d0c0a7;
+  --rule: #3a4642;
+  --accent: #aebd8a;
+  --accent-strong: #dfe9c6;
+  --accent-soft: rgba(174, 189, 138, 0.14);
+  --on-accent: #121819;
+  --hot: #d8a5ae;
+  --hot-soft: rgba(216, 165, 174, 0.12);
+  --violet: #cdb29c;
+  --gradient: linear-gradient(115deg, #aebd8a 0%, #cdb29c 50%, #d8a5ae 100%);
+  --pastel: linear-gradient(125deg, #243026 0%, #2e2a25 50%, #2f2529 100%);
+  --pastel-ink: #f6efe7;
+  --glow-1: rgba(174, 189, 138, 0.16);
+  --glow-2: rgba(205, 178, 156, 0.12);
+  --glow-3: rgba(216, 165, 174, 0.14);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.35);
 }

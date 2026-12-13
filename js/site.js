@@ -708,7 +708,7 @@
 
   // For anyone who opens the console: hello.
   try {
-    console.log("%craghav@runtime:~$ %cwhoami", "color:#3d4dff;font-weight:700", "color:inherit");
+    console.log("%craghav@runtime:~$ %cwhoami", "color:#55613f;font-weight:700", "color:inherit");
     console.log(
       "You opened the console, so you're my kind of visitor. The site is plain HTML, CSS and JS: github.com/RaghavAtRuntime/raghavatruntime.github.io",
     );

@@ -129,7 +129,7 @@ svg {
   height: 2rem;
   border-radius: 10px;
   background: var(--gradient);
-  color: #fff;
+  color: var(--on-accent);
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 1.15rem;
@@ -294,17 +294,18 @@ svg {
 .button-primary {
   background: var(--accent);
   color: var(--on-accent);
-  box-shadow: 0 8px 22px -8px var(--accent);
+  box-shadow: 0 8px 20px -12px var(--accent);
 }
 .button-primary:hover {
-  box-shadow: 0 14px 30px -10px var(--accent);
+  background: var(--accent-strong);
+  box-shadow: 0 12px 26px -12px var(--accent);
 }
 /* A sheen sweeps across primary buttons on hover. */
 .button-primary::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.22) 50%, transparent 70%);
   transform: translateX(-120%);
   transition: transform 0.7s var(--ease-out);
 }
@@ -1151,9 +1152,10 @@ main {
   position: relative;
   overflow: hidden;
   padding: clamp(2rem, 5vw, 3.5rem);
+  border: 1px solid var(--rule);
   border-radius: 28px;
-  background: var(--gradient);
-  color: #fff;
+  background: var(--pastel);
+  color: var(--pastel-ink);
   box-shadow: var(--shadow-lg);
 }
 .contact-card::after {
@@ -1164,17 +1166,18 @@ main {
   width: 420px;
   height: 420px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.25);
   pointer-events: none;
 }
 .contact-title {
   font-size: clamp(2.4rem, 4vw + 1rem, 3.6rem);
   font-style: italic;
+  color: var(--hot);
 }
 .contact-lede {
   max-width: 52ch;
   margin: 0.8rem 0 1.6rem;
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--ink-soft);
   font-size: 1.05rem;
 }
 .contact-email {
@@ -1185,7 +1188,7 @@ main {
   margin-bottom: 1.4rem;
 }
 .contact-email-link {
-  color: #fff;
+  color: var(--pastel-ink);
   font-family: var(--font-serif);
   font-size: clamp(1.4rem, 2.5vw + 0.6rem, 2.1rem);
   overflow-wrap: anywhere;
@@ -1196,13 +1199,7 @@ main {
   background-size: 100% 2px;
 }
 .copy-button {
-  border-color: rgba(255, 255, 255, 0.4);
-  background: rgba(255, 255, 255, 0.14);
-  color: #fff;
-}
-.copy-button:hover {
-  border-color: #fff;
-  color: #fff;
+  background: var(--surface);
 }
 .contact-links {
   position: relative;
@@ -1219,18 +1216,19 @@ main {
   align-items: center;
   gap: 0.5rem;
   padding: 0.6rem 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  border: 1px solid var(--rule);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  color: var(--pastel-ink);
   font-size: 0.92rem;
   font-weight: 600;
   transition: background-color 0.25s ease, transform 0.25s var(--ease-out), color 0.25s ease;
 }
 .contact-links a:hover {
   transform: translateY(-2px);
-  background: #fff;
-  color: #1d1f4a;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 .contact-links svg {
   width: 1.05rem;
