@@ -410,7 +410,7 @@ window.siteContent = {
   contact: {
     title: "Let's talk.",
     lede: "Working on machine learning in finance, a forecast that won't behave, or a threshold your team can't agree on? I'd like to hear about it.",
-    email: "astroraghav04@gmail.com",
+    email: "raghavsinha.work@gmail.com",
     links: [
       {
         type: "linkedin",
