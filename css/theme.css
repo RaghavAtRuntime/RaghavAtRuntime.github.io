@@ -1,0 +1,52 @@
+/*
+  Site theme: light palette, fonts and layout widths.
+  Update these values to change the palette without touching layout or component styles.
+  Dark-mode overrides live in theme-dark.css.
+  Token names (olive, clay) are kept from the original template: olive is the
+  ledger green used for buttons and accents, clay is the copper highlight.
+*/
+
+:root {
+  /* Core page surfaces */
+  --bg: #f2efe6; /* Main page background */
+  --bg-alt: #e6e2d3; /* Alternate section background, case-study panel */
+
+  /* Typography */
+  --ink: #10141a; /* Primary text, headings, strong body text */
+  --ink-soft: #404952; /* Secondary text, metadata, subdued body copy */
+
+  /* Structural dividers and borders */
+  --rule: #aaa48e; /* Section separators, borders, dividers */
+
+  /* Primary brand accents */
+  --olive: #2e5b55; /* Buttons, active accents, UI emphasis */
+  --olive-deep: #21403b; /* Hover states and deeper accent treatment */
+
+  /* Highlight / contrast accents */
+  --clay: #9a4a26; /* Links, emphasis highlights, featured accent color */
+
+  /* Section-specific tonal blocks */
+  --tone-about: #ece5d4; /* About section panel background */
+  --tone-contact: #e4dfcf; /* Contact section panel background */
+
+  /* Skills preview cards */
+  --skill-card-border: rgba(41, 42, 34, 0.14);
+  --skill-card-shadow: rgba(33, 28, 20, 0.09);
+  --skill-card-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.68),
+    rgba(240, 236, 228, 0.55)
+  );
+  --skill-card-glow: rgba(46, 91, 85, 0.14);
+  --skill-card-hover-shadow: 0 18px 34px rgba(42, 35, 27, 0.12);
+  --skill-card-hover-border: rgba(46, 91, 85, 0.4);
+  --skill-icon-bg: rgba(255, 255, 255, 0.7);
+  --skill-icon-border: rgba(84, 83, 74, 0.14);
+  --skill-icon-hover-bg: rgba(255, 255, 255, 0.9);
+
+  /* Type styles */
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --max-text: 640px;
+  --max-wide: 1080px;
+}

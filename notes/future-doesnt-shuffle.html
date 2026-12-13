@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="../favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Archivo:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="../js/theme-init.js?v=dev"></script>
+    <title>The Future Doesn't Shuffle | Raghav Sinha</title>
+    <meta name="description" content="Why models of financial data should be tested on later periods, not random splits, and how leakage makes a model look better than it is." />
+    <link rel="stylesheet" href="../css/theme.css?v=dev" />
+    <link rel="stylesheet" href="../css/theme-dark.css?v=dev" />
+    <link rel="stylesheet" href="../css/article.css?v=dev" />
+  </head>
+  <body class="article-page">
+    <main class="page-shell">
+      <a class="back-link" href="../index.html#notes">← Back to the site</a>
+
+      <article class="article">
+        <header class="article-header">
+          <div>
+            <span class="eyebrow">Field note</span>
+            <h1>The Future Doesn't Shuffle</h1>
+            <p class="subtitle">Out-of-time validation and leakage</p>
+          </div>
+          <div class="article-image article-image--cover">
+            <img src="../assets/covers/time.svg" alt="" />
+          </div>
+        </header>
+
+        <div class="tag-list">
+          <span class="tag">Validation</span>
+          <span class="tag">Leakage</span>
+          <span class="tag">Time series</span>
+        </div>
+
+        <div class="article-body">
+          <p>The default way to test a model is to shuffle the data, hold back 20% at random, and see how well it predicts the part it didn't see. For a lot of problems that's fine. For anything that unfolds over time, and in finance that is nearly everything, it quietly lies to you.</p>
+
+          <h2>Why random splits flatter a model</h2>
+          <p>Shuffle a year of data and your test set ends up full of days that sit right next to training days. The model gets to learn from Tuesday and be tested on Wednesday, from the second week of March and be tested on the first. Patterns that only held for a few weeks look like permanent truths. Then the model ships, next quarter arrives, and performance drops in a way nobody predicted.</p>
+          <p>Real use doesn't work like that. A model is trained on the past and asked about the future. Testing it the same way is called <b>out-of-time validation</b>: train on earlier periods, test on later ones, and if you can, roll the window forward a few times to see whether performance holds up across quarter-ends, year-ends and quiet months.</p>
+
+          <h2>Leakage: the subtler version</h2>
+          <p>Leakage is when a feature contains information that wouldn't exist yet at the moment of prediction. Some cases are obvious, like including the outcome itself. Most aren't:</p>
+          <ul>
+            <li>a field that gets updated <i>after</i> the event you're predicting;</li>
+            <li>an aggregate, such as a monthly average, computed over a period that includes the future;</li>
+            <li>a cleaned-up version of the data that only exists because someone already reviewed it.</li>
+          </ul>
+          <p>Each of these makes a model look sharper in testing than it can ever be in practice. The fix is a discipline more than a technique: for every feature, ask <i>"would I have had this, exactly like this, at the moment I needed the prediction?"</i> If the answer is "sort of", it's a no.</p>
+
+          <h2>The trade</h2>
+          <p>Out-of-time tests usually produce worse numbers than random splits. That's the point. A slightly lower number you can trust beats a higher one that falls apart in production, and it's a much easier conversation to have before launch than after.</p>
+        </div>
+
+        <section class="comments" aria-label="Comments" data-comments-key="future-doesnt-shuffle">
+          <h2>Leave a note</h2>
+          <textarea placeholder="Thoughts, counterpoints, better ideas… (saved only in your browser)"></textarea>
+          <div class="comment-actions">
+            <button type="button">Post comment</button>
+          </div>
+          <ul class="comment-list"></ul>
+        </section>
+      </article>
+    </main>
+    <script src="../js/comments.js?v=dev"></script>
+    <script src="../js/article.js?v=dev"></script>
+  </body>
+</html>

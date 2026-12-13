@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="../favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Archivo:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="../js/theme-init.js?v=dev"></script>
+    <title>Rail or Pipeline? Netbacks When the Trains Might Stop | Raghav Sinha</title>
+    <meta name="description" content="How a rail-versus-pipeline netback analysis during the 2024 Canadian rail labour dispute shaped transport strategy and limited default risk on $100M+ of crude oil." />
+    <link rel="stylesheet" href="../css/theme.css?v=dev" />
+    <link rel="stylesheet" href="../css/theme-dark.css?v=dev" />
+    <link rel="stylesheet" href="../css/article.css?v=dev" />
+  </head>
+  <body class="article-page">
+    <main class="page-shell">
+      <a class="back-link" href="../index.html#case-studies">← Back to the site</a>
+
+      <article class="article">
+        <header class="article-header">
+          <div>
+            <span class="eyebrow">Case study</span>
+            <h1>Rail or Pipeline? Netbacks When the Trains Might Stop</h1>
+            <p class="subtitle">Strathcona Resources · Commodity Risk and Analysis, Calgary · Summer 2024</p>
+          </div>
+          <div class="article-stat">
+            <span class="article-stat-value">$100M+</span>
+            <span class="article-stat-label">of crude oil contracts whose default risk the transport analysis helped limit</span>
+          </div>
+        </header>
+
+        <div class="tag-list">
+          <span class="tag">Commodity economics</span>
+          <span class="tag">Counterparty risk</span>
+          <span class="tag">Scenario analysis</span>
+          <span class="tag">Bloomberg Terminal</span>
+          <span class="tag">Tableau</span>
+        </div>
+
+        <div class="article-body">
+          <p><i>A barrel of crude doesn't have one price. It has a price where it's sold, and a smaller number that's left once you've paid to get it there. When the route might disappear, that smaller number is the one that matters.</i></p>
+
+          <h2>The setup</h2>
+          <p>In August 2024, Canada's two major railways, CN and CPKC, locked out their unionised engineers and conductors after contract talks with the Teamsters Canada Rail Conference failed. Freight service on both networks stopped on August 22, and the railways had started winding down service roughly two weeks earlier. The federal government moved quickly to impose binding arbitration, but for anyone shipping crude by rail, the risk was real well before the stoppage and the outcome was uncertain until it ended.</p>
+          <p>For a producer with delivery commitments, the question was concrete: <b>if the trains stop, what does each alternative route actually net us, and where are we exposed if a contract can't be filled?</b></p>
+
+          <h2>What a netback is</h2>
+          <p>A netback is the value of a barrel at the source after subtracting everything it costs to get it to market:</p>
+          <p class="article-formula">netback = delivered price − transport − blending and quality adjustments − fees</p>
+          <p>Two routes to two markets can carry very different headline prices and still net out close together, or the reverse. Pipelines are usually the cheaper way to move a barrel, but capacity is limited and space is rationed when demand runs high. Rail costs more per barrel but can reach markets the pipes don't, which makes it valuable flexibility, until a labour dispute takes it away.</p>
+
+          <h2>What I did</h2>
+          <ul>
+            <li><b>Led the economic and statistical comparison</b> of rail and pipeline netbacks under strike scenarios, to decide how barrels should move if rail stopped.</li>
+            <li><b>Modelled counterparty exposure</b> on contracts worth $100M+, using market pricing curves, macro trends and counterparty financials from the Bloomberg Terminal, to inform custom pricing, credit and hedging decisions.</li>
+            <li><b>Built real-time Tableau dashboards</b> for the hedging strategy, so decision-makers could watch market conditions as they moved.</li>
+            <li><b>Automated the data behind it</b> with Python and Databricks pipelines, cutting processing time by 50% and making forecasts, variance analysis and reporting more accurate.</li>
+          </ul>
+
+          <h2>What it meant</h2>
+          <p>The analysis shaped a transportation strategy that limited the risk of contractual default on <b>more than $100M of crude oil</b>. The broader lesson stayed with me: physical bottlenecks show up in prices and contracts long before anything actually stops moving, and the time to model them is before you need to.</p>
+          <p>I wrote more about the arithmetic in <a href="../notes/what-a-barrel-nets.html">What Is a Barrel Really Worth?</a></p>
+
+          <p class="article-sources">Context on the dispute: CBC News, NPR and Trains News Wire coverage of the August 2024 CN and CPKC work stoppage. Company figures are from my resume; no proprietary data is shown.</p>
+        </div>
+
+      </article>
+    </main>
+    <script src="../js/article.js?v=dev"></script>
+  </body>
+</html>
