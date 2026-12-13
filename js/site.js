@@ -103,13 +103,23 @@
     setText("home-greeting", home.greeting);
     setText("home-lede", home.lede);
 
+    // The location becomes the photo caption; the other facts list beside it.
     var facts = byId("home-facts");
+    var caption = byId("home-photo-caption");
     home.facts.forEach(function (fact) {
+      var isLocation = fact[0].toLowerCase() === "location";
+      if (isLocation && caption) {
+        caption.appendChild(svgIcon(icons.fact.location));
+        caption.appendChild(document.createTextNode(fact[1]));
+      }
       var dt = el("dt");
       dt.appendChild(svgIcon(icons.fact[fact[0].toLowerCase()] || icons.fact.location, "fact-icon"));
       dt.appendChild(el("span", "fact-label", fact[0]));
+      var dd = el("dd", null, fact[1]);
+      // On wide screens the location shows on the photo instead (see site.css).
+      if (isLocation && caption) dt.className = dd.className = "is-location";
       facts.appendChild(dt);
-      facts.appendChild(el("dd", null, fact[1]));
+      facts.appendChild(dd);
     });
 
     var cta = byId("home-cta");
@@ -652,7 +662,7 @@
     });
   }
 
-  // A soft light follows the cursor across cards, and the portrait tilts slightly.
+  // A soft light follows the cursor across cards.
   function setupPointerEffects() {
     if (!canHover || reduceMotion) return;
     document.addEventListener(
@@ -667,18 +677,6 @@
       { passive: true },
     );
 
-    var photo = byId("hero-photo");
-    photo.addEventListener("pointermove", function (event) {
-      var box = photo.getBoundingClientRect();
-      var x = (event.clientX - box.left) / box.width - 0.5;
-      var y = (event.clientY - box.top) / box.height - 0.5;
-      photo.style.setProperty("--tilt-y", (x * 10).toFixed(2) + "deg");
-      photo.style.setProperty("--tilt-x", (-y * 10).toFixed(2) + "deg");
-    });
-    photo.addEventListener("pointerleave", function () {
-      photo.style.setProperty("--tilt-x", "0deg");
-      photo.style.setProperty("--tilt-y", "0deg");
-    });
   }
 
   // Each part runs independently, so a problem in one can't stop the rest.

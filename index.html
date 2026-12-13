@@ -63,10 +63,18 @@
 
     <!-- Every section is an empty container that js/site.js fills from js/content.js. -->
     <main id="main">
+      <!--
+        Intro: one 4-column grid shared with the stat cards below.
+        The portrait fills column 1 from the top of the name to the bottom of
+        the buttons; the text fills columns 2-4 beside it.
+      -->
       <section class="hero" data-page="home" id="home">
-        <div class="hero-glow" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div class="hero-text">
-          <h1 class="hero-title"><span id="home-greeting"></span></h1>
+        <figure class="hero-photo" id="hero-photo">
+          <img id="home-photo" decoding="async" fetchpriority="high" />
+          <figcaption class="hero-photo-caption" id="home-photo-caption"></figcaption>
+        </figure>
+        <h1 class="hero-title"><span id="home-greeting"></span></h1>
+        <div class="hero-body">
           <p class="lede">
             <span id="home-lede"></span>
             <span class="rotator" id="home-rotator" aria-live="off"></span>
@@ -76,9 +84,6 @@
             <a class="button button-primary" id="home-cta"></a>
             <a class="button button-ghost" id="home-resume" target="_blank" rel="noopener"></a>
           </div>
-        </div>
-        <div class="hero-photo" id="hero-photo">
-          <img id="home-photo" decoding="async" fetchpriority="high" />
         </div>
         <ul class="stats" id="home-stats"></ul>
       </section>
