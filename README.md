@@ -6,17 +6,13 @@ The portfolio of Raghav Sinha, a Toronto-based data scientist working where mach
 
 ## What you'll find
 
-- **Case studies:** a three-layer triage system that tells reviewers which manual journal entries to check first; the rail-versus-pipeline netback analysis behind a transport strategy during the 2024 Canadian rail shutdown; an econometric stress test of a Strait of Hormuz closure; and how a finance team got its first machine-learning models.
-- **From the workbench:** side projects on GitHub, from an offline voice tutor to a LinkedIn Queens solver.
-- **Field notes:** short explainers on cost-sensitive thresholds, out-of-time validation, netbacks and probability calibration.
-- **Off the clock:** guitar, rock climbing, squash, gaming and Atlas the golden retriever.
-- **Try it yourself:** a 60-second calibration test. Give five ranges you're 90% sure about and see how often the truth lands inside.
+One page, in this order:
 
-## The ideas behind it
-
-- **The threshold chart.** The figure at the top of the homepage shows two score distributions, routine entries and the ones a reviewer would reject, with a review threshold you can move. The readout turns any threshold into the two numbers a team actually argues about: how much it reviews, and how many problems it catches. The data is illustrative.
-- **Calibration.** People's 90% ranges contain the truth far less than 90% of the time; CFOs' 80% ranges for the S&P 500 caught the actual return just 36% of the time (Ben-David, Graham & Harvey, 2013). Models have the same problem, which is why the experiment sits next to the case studies.
-- **Plain, fast, accessible.** The site follows your light or dark preference, respects reduced-motion settings, and keeps every page a click or two from the next.
+- **Intro:** who Raghav is, with a link to his resume.
+- **Experience:** a timeline of roles at TD Bank Group, Strathcona Resources, CGI and a fund-management startup, plus education and credentials.
+- **Selected work:** journal-entry triage at TD, a rail-versus-pipeline netback analysis from the 2024 Canadian rail shutdown, and a Strait of Hormuz oil-shock stress test, with more projects on GitHub.
+- **Try it yourself:** a 60-second calibration test. Give five ranges you're 90% sure about and see how often the truth lands inside. Most people's land inside less than half the time; CFOs' 80% ranges for the S&P 500 caught the actual return just 36% of the time (Ben-David, Graham & Harvey, 2013).
+- **Skills**, **Off the clock** (guitar, Atlas the golden retriever, climbing, squash, gaming) and **Contact**.
 
 ## Get in touch
 
@@ -26,6 +22,6 @@ The portfolio of Raghav Sinha, a Toronto-based data scientist working where mach
 
 ## About this repository
 
-Plain HTML, CSS and JavaScript (no frameworks or build step), hosted on GitHub Pages. The layout and interaction design are adapted from [Simran Kriplani's portfolio](https://github.com/simran-kriplani/simran-kriplani.github.io). Comments on field notes are stored only in your own browser, and nothing from the calibration experiment is collected.
+Plain HTML, CSS and JavaScript (no frameworks or build step), hosted on GitHub Pages. The layout and interaction design are adapted from [Simran Kriplani's portfolio](https://github.com/simran-kriplani/simran-kriplani.github.io). Nothing from the calibration experiment is collected.
 
 Editing and deployment notes are in [`.github/MAINTAINING.md`](.github/MAINTAINING.md).
