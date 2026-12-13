@@ -63,7 +63,7 @@ window.siteContent = {
           "Initiated and architected a triage system for manual journal entries: rules, a rejection model and anomaly detection, with cost-based review thresholds across a $4.96M annual review-capacity base.",
           "Advise senior executives on bank-wide vendor spend and consulting utilization, and built AI features into reporting tools for self-service analytics.",
           "Led the move to Spark and Azure ML with shared delivery standards, saving 900+ hours a year.",
-          'Two "TD Great Work!" awards and a wider remit within five months of joining.',
+          'One "TD Great Work!" award and a wider remit within five months of joining.',
         ],
         tags: [
           "Machine learning",
