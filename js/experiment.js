@@ -63,7 +63,7 @@
     opener.addEventListener("click", function () {
       var open = opener.getAttribute("aria-expanded") !== "true";
       opener.setAttribute("aria-expanded", String(open));
-      opener.textContent = open ? "Close" : data.open || "Take the test";
+      opener.textContent = open ? "Close the test" : data.open || "Take the test";
       var animate = window.siteAnimateHeight || function (node, show, done) {
         node.hidden = !show;
         if (done) done();

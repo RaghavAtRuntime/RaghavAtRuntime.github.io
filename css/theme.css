@@ -1,92 +1,79 @@
 /*
-  Palette, fonts and widths. Change colours here only.
-  Classic pastels, after simran-kriplani.github.io: cream paper, sage/olive
-  accents, a dusty plum highlight and soft peach and rose tints.
-  Dark mode applies when the visitor's system prefers dark and they haven't
-  picked light, or when the theme toggle sets data-theme="dark" on <html>.
+  Design tokens. Change colours and type here only.
+
+  Light: "Bay Street Broadsheet" (warm newsprint, charcoal ink, navy accent).
+  Dark:  "After-Hours Terminal" (matte obsidian, alabaster ink, brass accent).
+  Dark applies when the visitor's system prefers it and they haven't chosen
+  light, or when the toggle sets data-theme="dark" on <html>.
 */
 
 :root {
-  --bg: #f3efe4; /* page */
-  --bg-alt: #eae3d0; /* tinted areas */
-  --surface: #fbf8f1; /* cards */
-  --ink: #120d0f; /* headings, body */
-  --ink-soft: #4a3d3d; /* secondary text */
-  --rule: #d6c7ad; /* borders */
+  /* Colour */
+  --bg: #f8f6f1; /* warm newsprint */
+  --ink: #171614; /* deep charcoal: headings, body */
+  --ink-2: #5c5a55; /* secondary text, metadata */
+  --rule: #e0ddd5; /* 1px hairlines */
+  --rule-strong: #171614; /* the single heavy rule under the masthead and table heads */
+  --accent: #1e3a5f; /* institutional navy: links, active states, data highlights */
+  --accent-2: #8c2d19; /* FT oxblood: used once per view at most (section numbers) */
+  --tint: rgba(30, 58, 95, 0.045); /* row hover */
+  --field: #ffffff;
 
-  --accent: #55613f; /* olive: buttons, links, active states */
-  --accent-strong: #3f4a2d;
-  --accent-soft: rgba(85, 97, 63, 0.12);
-  --on-accent: #f7f3ea;
-  --hot: #674452; /* dusty plum highlight */
-  --hot-soft: rgba(103, 68, 82, 0.1);
-  --violet: #8a6f63; /* bridge tone for gradients */
-  --gradient: linear-gradient(115deg, #55613f 0%, #7d6f55 50%, #674452 100%);
+  /* Type */
+  --serif: "Newsreader", "Source Serif 4", Georgia, serif;
+  --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  /* Soft pastel wash for the contact card and hero glow. */
-  --pastel: linear-gradient(125deg, #e3e8d2 0%, #f2e1cf 50%, #ecd8de 100%);
-  --pastel-ink: #2b2226;
-  --glow-1: rgba(174, 189, 138, 0.45); /* sage */
-  --glow-2: rgba(242, 207, 183, 0.6); /* peach */
-  --glow-3: rgba(222, 186, 199, 0.45); /* rose */
+  /* Scale (1.25 minor third on a 16px base) */
+  --fs-xs: 0.75rem; /* 12 — mono metadata */
+  --fs-sm: 0.875rem; /* 14 — table text, notes */
+  --fs-md: 1rem; /* 16 — body */
+  --fs-lg: 1.25rem; /* 20 — positioning line, h3 */
+  --fs-xl: 1.5625rem; /* 25 — section titles */
+  --fs-2xl: 2.75rem; /* 44 — name */
 
-  --shadow-sm: 0 1px 2px rgba(33, 28, 20, 0.05), 0 2px 8px rgba(33, 28, 20, 0.04);
-  --shadow-lg: 0 18px 40px rgba(42, 35, 27, 0.12);
+  /* Space (4px base) */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+  --s8: 4.5rem;
 
-  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
-  --font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --max-text: 640px;
-  --max-wide: 1120px;
-  --radius: 18px;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Layout */
+  --sheet: 980px; /* rail + gutter + column */
+  --rail: 196px;
+  --gutter: 48px;
+  --measure: 68ch;
+
+  /* Motion: colour shifts and underline draws only */
+  --t: 120ms ease;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #121819;
-    --bg-alt: #1b2425;
-    --surface: #1d2727;
-    --ink: #f6efe7;
-    --ink-soft: #d0c0a7;
-    --rule: #3a4642;
-    --accent: #aebd8a;
-    --accent-strong: #dfe9c6;
-    --accent-soft: rgba(174, 189, 138, 0.14);
-    --on-accent: #121819;
-    --hot: #d8a5ae;
-    --hot-soft: rgba(216, 165, 174, 0.12);
-    --violet: #cdb29c;
-    --gradient: linear-gradient(115deg, #aebd8a 0%, #cdb29c 50%, #d8a5ae 100%);
-    --pastel: linear-gradient(125deg, #243026 0%, #2e2a25 50%, #2f2529 100%);
-    --pastel-ink: #f6efe7;
-    --glow-1: rgba(174, 189, 138, 0.16);
-    --glow-2: rgba(205, 178, 156, 0.12);
-    --glow-3: rgba(216, 165, 174, 0.14);
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-    --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.35);
+    --bg: #111211;
+    --ink: #eae8e1;
+    --ink-2: #8e8d88;
+    --rule: #2a2b29;
+    --rule-strong: #eae8e1;
+    --accent: #c8a96a;
+    --accent-2: #c8a96a;
+    --tint: rgba(200, 169, 106, 0.06);
+    --field: #181918;
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #121819;
-  --bg-alt: #1b2425;
-  --surface: #1d2727;
-  --ink: #f6efe7;
-  --ink-soft: #d0c0a7;
-  --rule: #3a4642;
-  --accent: #aebd8a;
-  --accent-strong: #dfe9c6;
-  --accent-soft: rgba(174, 189, 138, 0.14);
-  --on-accent: #121819;
-  --hot: #d8a5ae;
-  --hot-soft: rgba(216, 165, 174, 0.12);
-  --violet: #cdb29c;
-  --gradient: linear-gradient(115deg, #aebd8a 0%, #cdb29c 50%, #d8a5ae 100%);
-  --pastel: linear-gradient(125deg, #243026 0%, #2e2a25 50%, #2f2529 100%);
-  --pastel-ink: #f6efe7;
-  --glow-1: rgba(174, 189, 138, 0.16);
-  --glow-2: rgba(205, 178, 156, 0.12);
-  --glow-3: rgba(216, 165, 174, 0.14);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.35);
+  --bg: #111211;
+  --ink: #eae8e1;
+  --ink-2: #8e8d88;
+  --rule: #2a2b29;
+  --rule-strong: #eae8e1;
+  --accent: #c8a96a;
+  --accent-2: #c8a96a;
+  --tint: rgba(200, 169, 106, 0.06);
+  --field: #181918;
 }
