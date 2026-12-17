@@ -4,9 +4,9 @@
   Visitors give a low and a high guess for five questions, aiming to be 90% sure
   each range contains the answer. The result shows how many ranges caught the
   truth, compares that hit rate with a published study, and links it back to how
-  model scores get calibrated. Nothing is stored or sent anywhere; if a Google
-  Analytics tag is ever added to the page, a "calibration_experiment" event
-  records the hit count only.
+  model scores get calibrated. Nothing is stored. On completion it sends a
+  "calibration_experiment" event to Google Analytics with the hit count only;
+  the visitor's answers are never sent.
 */
 (function () {
   "use strict";
@@ -248,6 +248,7 @@
       });
     });
 
+    // Analytics: sent straight to GA4 by the Google tag in index.html.
     if (typeof window.gtag === "function") {
       window.gtag("event", "calibration_experiment", { hits: hits, total: total });
     }
