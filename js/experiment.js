@@ -4,9 +4,9 @@
   Visitors give a low and a high guess for five questions, aiming to be 90% sure
   each range contains the answer. The result shows how many ranges caught the
   truth, compares that hit rate with a published study, and links it back to how
-  model scores get calibrated. Nothing is stored. On completion it pushes a
-  "calibration_experiment" event (hit count only) to the Google Tag Manager
-  dataLayer; nothing about the visitor's answers is sent.
+  model scores get calibrated. Nothing is stored. On completion it sends a
+  "calibration_experiment" event to Google Analytics with the hit count only;
+  the visitor's answers are never sent.
 */
 (function () {
   "use strict";
@@ -248,10 +248,9 @@
       });
     });
 
-    // Analytics: Google Tag Manager picks this up from the dataLayer
-    // (trigger: Custom Event "calibration_experiment").
-    if (Array.isArray(window.dataLayer)) {
-      window.dataLayer.push({ event: "calibration_experiment", hits: hits, total: total });
+    // Analytics: sent straight to GA4 by the Google tag in index.html.
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "calibration_experiment", { hits: hits, total: total });
     }
   });
 })();
