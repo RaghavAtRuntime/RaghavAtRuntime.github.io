@@ -3,23 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Raghav Sinha — Data Science &amp; Corporate Finance</title>
+    <title>Raghav Sinha — Finance, Strategy &amp; Applied AI · Toronto</title>
     <meta
       name="description"
-      content="Raghav Sinha builds machine-learning and analytics systems for finance in Toronto: anomaly triage, forecasting, risk and the decisions they support."
+      content="Raghav Sinha, data scientist in corporate finance at TD Bank Group, Toronto. Models for control reviews, forecasting and risk, and the analysis behind them."
     />
-    <meta property="og:title" content="Raghav Sinha — Data Science & Corporate Finance" />
-    <meta property="og:description" content="Machine learning, risk and analytics for finance." />
+    <meta property="og:title" content="Raghav Sinha — Finance, Strategy & Applied AI" />
+    <meta property="og:description" content="Data scientist in corporate finance at TD Bank Group, Toronto." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="assets/images/headshot.jpg" />
-    <meta name="theme-color" content="#f3efe4" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121819" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f8f6f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111211" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="favicon.ico" />
     <script src="js/theme-init.js?v=dev"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Archivo:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/theme.css?v=dev" />
@@ -27,154 +26,137 @@
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-    <header class="topbar" id="topbar">
-      <div class="topbar-inner">
-        <a class="wordmark" href="#home" title="raghav@runtime">
-          <span class="wordmark-mark" aria-hidden="true">R</span>
-          <span>Raghav Sinha</span>
-        </a>
-        <nav id="primary-nav" aria-label="Primary">
-          <a href="#experience" data-nav data-page="experience">Experience</a>
-          <a href="#work" data-nav data-page="work">Work</a>
-          <a href="#skills" data-nav data-page="skills">Skills</a>
-          <a href="#off-the-clock" data-nav data-page="off-the-clock">Life</a>
-          <a href="#contact" data-nav data-page="contact">Contact</a>
-          <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
+    <header class="masthead">
+      <div class="masthead-inner">
+        <a class="wordmark" href="#top" id="wordmark"></a>
+        <nav class="masthead-nav" aria-label="Sections">
+          <a href="#experience">Experience</a>
+          <a href="#work">Work</a>
+          <a href="#exhibit">Exhibit</a>
+          <a href="#contact">Contact</a>
+          <button class="theme-toggle" id="theme-toggle" type="button">Dark</button>
         </nav>
-        <div class="topbar-actions">
-          <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path class="theme-toggle-sun" d="M12 2.5v2.3M12 19.2v2.3M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.3M19.2 12h2.3M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6" />
-              <circle class="theme-toggle-core" cx="12" cy="12" r="4.1" />
-            </svg>
-          </button>
-          <button class="icon-button nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-controls="primary-nav" aria-expanded="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path class="nav-toggle-line" d="M4 7h16" />
-              <path class="nav-toggle-line" d="M4 12h16" />
-              <path class="nav-toggle-line" d="M4 17h16" />
-            </svg>
-          </button>
-        </div>
       </div>
     </header>
 
-    <!-- Every section is an empty container that js/site.js fills from js/content.js. -->
-    <main id="main">
-      <!--
-        Intro: one 4-column grid shared with the stat cards below.
-        The portrait fills column 1 from the top of the name to the bottom of
-        the buttons; the text fills columns 2-4 beside it.
-      -->
-      <section class="hero" data-page="home" id="home">
-        <figure class="hero-photo" id="hero-photo">
-          <img id="home-photo" decoding="async" fetchpriority="high" />
-          <figcaption class="hero-photo-caption" id="home-photo-caption"></figcaption>
-        </figure>
-        <h1 class="hero-title"><span id="home-greeting"></span></h1>
-        <div class="hero-body">
-          <p class="lede">
-            <span id="home-lede"></span>
-            <span class="rotator" id="home-rotator" aria-live="off"></span>
-          </p>
-          <dl class="facts" id="home-facts"></dl>
-          <div class="hero-actions">
-            <a class="button button-primary" id="home-cta"></a>
-            <a class="button button-ghost" id="home-resume" target="_blank" rel="noopener"></a>
-          </div>
-        </div>
-        <ul class="stats" id="home-stats"></ul>
-      </section>
-
-      <section class="section" data-page="experience" id="experience">
-        <header class="section-head">
-          <p class="eyebrow">01</p>
-          <h2 id="experience-title"></h2>
-          <p class="section-intro" id="experience-intro"></p>
-        </header>
-        <div class="tabs" id="experience-tabs">
-          <div class="tab-list" role="tablist" aria-label="Roles" id="experience-tablist">
-            <span class="tab-indicator" id="tab-indicator" aria-hidden="true"></span>
-          </div>
-          <div class="tab-panels spotlight" id="experience-panels"></div>
-        </div>
-        <ul class="chip-row" id="experience-credentials" aria-label="Education and credentials"></ul>
-      </section>
-
-      <section class="section" data-page="work" id="work">
-        <header class="section-head">
-          <p class="eyebrow">02</p>
-          <h2 id="work-title"></h2>
-          <p class="section-intro" id="work-intro"></p>
-        </header>
-        <div class="work-list" id="work-list"></div>
-        <div class="archive">
-          <h3 id="work-archive-heading"></h3>
-          <ul class="archive-grid" id="work-archive-list"></ul>
+    <!--
+      Layout: every section is a two-column row. The left rail carries the
+      section number and label; the right column carries the content. Text in
+      the right column never exceeds ~68 characters a line.
+    -->
+    <main class="sheet" id="main">
+      <section class="row hero" id="top">
+        <aside class="rail hero-rail">
+          <figure class="portrait">
+            <img id="hero-photo" decoding="async" />
+          </figure>
+          <dl class="meta">
+            <dt>Based</dt>
+            <dd id="hero-location"></dd>
+            <dt>Local</dt>
+            <dd><time id="hero-clock"></time></dd>
+          </dl>
+        </aside>
+        <div class="col">
+          <h1 class="hero-name" id="hero-name"></h1>
+          <p class="hero-positioning" id="hero-positioning"></p>
+          <p class="hero-role" id="hero-role"></p>
+          <ul class="text-links" id="hero-links"></ul>
         </div>
       </section>
 
-      <section class="section lab" id="try-it" aria-labelledby="lab-title">
-        <div class="lab-card spotlight" id="lab-card">
-          <div class="lab-head">
-            <div>
-              <span class="lab-eyebrow" id="lab-eyebrow"></span>
-              <h2 class="lab-title" id="lab-title"></h2>
-              <p class="lab-intro" id="lab-intro"></p>
-            </div>
-            <button class="button button-primary lab-open" id="lab-open" type="button" aria-expanded="false" aria-controls="lab-body"></button>
+      <section class="row" id="figures" aria-labelledby="figures-title">
+        <header class="rail"><span class="num">01</span><h2 id="figures-title"></h2></header>
+        <div class="col">
+          <table class="ledger figures">
+            <thead>
+              <tr><th scope="col">Year</th><th scope="col">Measure</th><th scope="col" class="num-col">Value</th></tr>
+            </thead>
+            <tbody id="figures-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="row" id="experience" aria-labelledby="experience-title">
+        <header class="rail"><span class="num">02</span><h2 id="experience-title"></h2></header>
+        <div class="col">
+          <p class="section-note" id="experience-intro"></p>
+          <div class="ledger-head exp-grid" aria-hidden="true">
+            <span>Dates</span><span>Role</span><span>Location</span><span></span>
           </div>
-          <div class="collapsible" id="lab-body" hidden>
+          <div id="experience-rows"></div>
+        </div>
+      </section>
+
+      <section class="row" id="work" aria-labelledby="work-title">
+        <header class="rail"><span class="num">03</span><h2 id="work-title"></h2></header>
+        <div class="col">
+          <p class="section-note" id="work-intro"></p>
+          <div class="ledger-head work-grid" aria-hidden="true">
+            <span>Year</span><span>Project / thesis</span><span>Focus</span><span></span>
+          </div>
+          <div id="work-rows"></div>
+        </div>
+      </section>
+
+      <section class="row" id="exhibit" aria-labelledby="lab-title">
+        <header class="rail"><span class="num">04</span><h2>Exhibit</h2></header>
+        <div class="col lab">
+          <p class="lab-eyebrow" id="lab-eyebrow"></p>
+          <h3 class="lab-title" id="lab-title"></h3>
+          <p class="lab-intro" id="lab-intro"></p>
+          <button class="text-button" id="lab-open" type="button" aria-expanded="false" aria-controls="lab-body"></button>
+          <div id="lab-body" hidden>
             <form class="lab-form" id="lab-form" novalidate></form>
             <div class="lab-result" id="lab-result" tabindex="-1" hidden></div>
           </div>
         </div>
       </section>
 
-      <section class="section" data-page="skills" id="skills">
-        <header class="section-head">
-          <p class="eyebrow">03</p>
-          <h2 id="skills-title"></h2>
-        </header>
-        <dl class="skill-rows" id="skills-list"></dl>
+      <section class="row" id="capabilities" aria-labelledby="skills-title">
+        <header class="rail"><span class="num">05</span><h2 id="skills-title"></h2></header>
+        <div class="col">
+          <dl class="ledger-dl" id="skills-rows"></dl>
+        </div>
       </section>
 
-      <section class="section" data-page="off-the-clock" id="off-the-clock">
-        <header class="section-head">
-          <p class="eyebrow">04</p>
-          <h2 id="off-the-clock-title"></h2>
-          <p class="section-intro" id="off-the-clock-intro"></p>
-        </header>
-        <ul class="hobby-row" id="off-the-clock-list"></ul>
+      <section class="row" id="education" aria-labelledby="education-title">
+        <header class="rail"><span class="num">06</span><h2 id="education-title"></h2></header>
+        <div class="col">
+          <table class="ledger">
+            <thead>
+              <tr><th scope="col">Year</th><th scope="col">Credential</th></tr>
+            </thead>
+            <tbody id="education-rows"></tbody>
+          </table>
+        </div>
       </section>
 
-      <section class="section contact" data-page="contact" id="contact">
-        <div class="contact-card">
-          <h2 class="contact-title" id="contact-title"></h2>
-          <p class="contact-lede" id="contact-lede"></p>
-          <div class="contact-email">
-            <a class="contact-email-link" id="contact-email"></a>
-            <button class="icon-button copy-button" id="copy-email" type="button" aria-label="Copy email address" title="Copy email address"></button>
-          </div>
-          <ul class="contact-links" id="contact-links"></ul>
+      <section class="row" id="outside" aria-labelledby="outside-title">
+        <header class="rail"><span class="num">07</span><h2 id="outside-title"></h2></header>
+        <div class="col">
+          <p class="prose" id="outside-text"></p>
+        </div>
+      </section>
+
+      <section class="row" id="contact" aria-labelledby="contact-title">
+        <header class="rail"><span class="num">08</span><h2 id="contact-title"></h2></header>
+        <div class="col">
+          <p class="section-note" id="contact-note"></p>
+          <dl class="ledger-dl contact-rows" id="contact-rows"></dl>
         </div>
       </section>
     </main>
 
-    <footer class="footer">
-      <p id="footer-name"></p>
-      <p id="footer-updated"></p>
+    <footer class="colophon">
+      <div class="colophon-inner">
+        <span id="footer-name"></span>
+        <span id="footer-updated"></span>
+      </div>
     </footer>
 
-    <button class="icon-button to-top" id="to-top" type="button" aria-label="Back to top" title="Back to top">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
-    </button>
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
     <script src="js/content.js?v=dev"></script>
-    <script src="js/icons.js?v=dev"></script>
     <script src="js/site.js?v=dev"></script>
     <script src="js/experiment.js?v=dev"></script>
   </body>
